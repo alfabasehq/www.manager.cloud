@@ -1,8 +1,15 @@
 ---
-layout: layout.njk
-metaTitle: Manager Cloud — Accounting Software in the Cloud
-description: The cloud edition of Manager.io accounting software. No installation, anywhere access for your entire team. Unlimited users and unlimited businesses for one flat price.
-wide: true
+layout: home.njk
+metaTitle: Cloud Accounting Software – Unlimited Users & Businesses
+description: Manager Cloud is online accounting software with unlimited users and unlimited businesses for one flat 59 USD a month. Try it free for 14 days, no card.
+# Header links. {app} is replaced with site.app (my.manager.cloud).
+# Add { label: Moving from desktop, href: /desktop/ } here once the upgrade page exists.
+nav:
+  - { label: Product, href: "#features" }
+  - { label: Pricing, href: "#pricing" }
+  - { label: Find an accountant, href: /accountants/ }
+  - { label: Customer portal, href: "{app}/portal" }
+# Monthly price in each currency. A year costs ten months.
 currencies:
   - { code: USD, monthly: 59 }
   - { code: CAD, monthly: 79 }
@@ -11,120 +18,433 @@ currencies:
   - { code: GBP, monthly: 49 }
   - { code: NZD, monthly: 99 }
   - { code: SGD, monthly: 79 }
-features:
-  - title: Full-Featured Accounting
-    description: The complete Manager feature set — invoicing, bank reconciliation, reports and more.
-  - title: Nothing to Install
-    description: Easy to set up. Your books run in the browser at your own address.
-  - title: Any Device
-    description: Use on desktops, laptops, tablets and phones — anywhere with remote access.
-  - title: Multi-User Access
-    description: Your whole team works in the same books at the same time, with user permissions to control who sees what.
-  - title: Automatic Backups
-    description: Your data is backed up automatically — nothing for you to manage.
-  - title: Automatic Updates
-    description: Always on the latest version without lifting a finger.
+tour:
+  - { id: summary, n: "01", label: Summary, text: Balance sheet and profit and loss on one screen., alt: "Summary screen with assets, income, liabilities and expenses" }
+  - { id: invoices, n: "02", label: Sales invoices, text: Create invoices and see what is paid and due., alt: "Sales invoices list with dates, customers, amounts and status" }
+  - { id: bank, n: "03", label: Bank reconciliation, text: Import statements and let bank rules sort them., alt: "Bank reconciliations list with statement and book balances" }
+  - { id: users, n: "04", label: Users, text: Choose who sees which business., alt: "Users list with an administrator and two restricted users" }
+# Public reviews. `hl` is the highlighted part of the quote.
+reviews:
+  - { topic: Easy to use, pre: "Most accounting packages are geared for Accountants, but with Manager, ", hl: "its easy because the package guides you.", post: "", who: David W., meta: "Director, self-employed · Capterra, April 2023", ini: DW, tone: ink }
+  - { topic: Better than QuickBooks, pre: "I've used Quickbooks/Quicken and Manager is ", hl: miles ahead, post: " for what I want.", who: Norman S., meta: "Non-profit · Software Advice, August 2018", ini: NS, tone: green }
+  - { topic: "Many businesses, one price", pre: "[Multi-company] is extremely helpful compared with alternatives that ", hl: tend to charge per organization., post: "", who: Managing Director, meta: "Capterra, February 2021", ini: MD, tone: blue }
+  - { topic: Only what you need, pre: "It's highly modular, meaning you can ", hl: add in just the modules you need, post: "", who: Owner, meta: "Capterra, January 2021", ini: OW, tone: violet }
+  - { topic: Clear help guides, pre: "The help files are ", hl: "the best I've seen", post: " for any software of any type.", who: Benjamin M., meta: "Civil engineering · Capterra, March 2021", ini: BM, tone: amber }
+# Shown on the page and written out as FAQ structured data. {app} is replaced with site.app.
+faqs:
+  - q: How much does Manager Cloud cost?
+    a: 59 USD a month per cloud server, with unlimited users and unlimited businesses. Pay yearly and you pay for ten months instead of twelve. Prices are also shown in CAD, AUD, EUR, GBP, NZD and SGD.
+  - q: Is Manager Cloud the same as the free Manager.io desktop version?
+    a: Yes. Manager Cloud is the same accounting software with nothing to install. It always runs the latest version, and your whole team can use it at the same time.
+  - q: Do desktop and Cloud stay in sync?
+    a: 'No. They are separate copies. You move a business between them with a backup file: import it into Cloud, or download a Cloud backup and import it into the free desktop edition.'
+  - q: Can my accountant or bookkeeper log in?
+    a: Yes. Add your accountant as a restricted user and choose which businesses they see and what they can do.
+  - q: Can I connect my bank?
+    a: You can import bank statements, and bank rules sort the transactions for you. Bank feeds work with providers that support the FDX standard, and in Australia Manager.io offers free bank feeds through Basiq.
+  - q: Is there a free trial, and what happens when it ends?
+    a: Yes, 14 days with no credit card. Nothing is charged when the trial ends. If you haven’t subscribed by then, the cloud server stops and its data may be deleted.
+  - q: Do I pay more for more users or more businesses?
+    a: No. 5 or 50, the price is the same.
+  - q: Can I cancel at any time?
+    a: 'Yes, without penalty. Manage billing, invoices and cancellation in the <a class="mc-link" href="{app}/portal">customer portal</a>.'
 ---
-<section class="hero">
-    <h1>The Same Accounting Software but in the Cloud</h1>
-    <p>No installation, anywhere access for your entire team</p>
-    <div class="hero-actions">
-        <a href="{{ site.app }}/free-trial" class="btn btn-lg">Begin Free Trial</a>
-        <a href="#pricing" class="btn btn-secondary btn-lg">See Pricing</a>
+{%- macro tick() %}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{% endmacro %}
+{%- macro arrow() %}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>{% endmacro %}
+{%- macro go() %}<svg class="go" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>{% endmacro %}
+{%- macro stars(size) %}{% for i in range(5) %}<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"></path></svg>{% endfor %}{% endmacro %}
+{%- macro phone() %}<div class="ph" aria-hidden="true"><div class="ph-screen">
+    <div class="ph-status"><span>9:41</span><span class="ph-notch"></span><span>100%</span></div>
+    <div class="ph-top"><div class="ph-top-row"><span class="ph-title">Sales Invoices</span><span class="ph-sub">505</span></div><div class="ph-faces"><span class="f" style="background: #2952FF">OW</span><span class="f" style="background: #0A6B4A">BK</span><span class="f" style="background: #B45309">AC</span><span>3 people working now</span></div></div>
+    <div class="ph-list">
+        <div class="ph-item"><b>Customer D</b><span class="amt">3,200.00</span><span class="meta">Invoice 506</span><span><span class="pill-due">Due in 30 days</span></span></div>
+        <div class="ph-item live"><b>Customer A</b><span class="amt">1,250.00</span><span class="meta">Invoice 505</span><span><span class="pill-paid">Paid</span></span><span></span><span class="ph-who">Bookkeeper</span></div>
+        <div class="ph-item"><b>Customer B</b><span class="amt">640.00</span><span class="meta">Invoice 504</span><span><span class="pill-paid">Paid</span></span></div>
+        <div class="ph-item"><b>Customer C</b><span class="amt">2,980.00</span><span class="meta">Invoice 503</span><span><span class="pill-paid">Paid</span></span></div>
     </div>
+    <div class="ph-fab">New Sales Invoice</div>
+</div></div>{% endmacro %}
+{%- macro cursor(n, label) %}<div class="lx-cursor lx-c{{ n }}" aria-hidden="true"><svg width="18" height="22" viewBox="0 0 18 22"><path d="M1 1l15 9-7 1.6L6 20z" fill="currentColor" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"></path></svg><span class="lx-tag">{{ label }}</span></div>{% endmacro %}
+{%- set trial = site.app + "/free-trial" %}
+
+<!-- Hero -->
+<section class="v7-hero" aria-labelledby="hero-title">
+<div class="wrap">
+    <div class="v7-hero-top">
+        <div>
+            <span class="v7-badge"><b>Cloud</b>The cloud edition of Manager.io</span>
+            <h1 id="hero-title" class="v7-h1">Cloud accounting for every user and <em>every business you run.</em></h1>
+            <p class="v7-lead">Invoices, bank reconciliation, inventory, payslips and reports in your browser. <strong>One flat price</strong> covers your whole team and all your businesses.</p>
+            <div class="v7-ctas"><a class="mc-btn mc-btn-primary mc-btn-lg" href="{{ trial }}?from=cloud-hero">Start free trial{{ arrow() }}</a><a class="mc-btn mc-btn-secondary mc-btn-lg" href="#tour">See how it works</a></div>
+            <p class="v7-meta"><span>{{ tick() }}14 days free</span><span>{{ tick() }}No credit card</span><span>{{ tick() }}Cancel any time</span></p>
+            <div class="v7-trust">
+                <div class="v7-trust-item"><span class="v7-stack" aria-hidden="true"><span class="v7-av" style="background:#2952FF">OW</span><span class="v7-av" style="background:#0A6B4A">BK</span><span class="v7-av" style="background:#B45309">AC</span><span class="v7-av more">+</span></span><span><strong>Unlimited people</strong>on one cloud server</span></div>
+                <div class="v7-trust-item"><span class="v7-stars" role="img" aria-label="5 stars">{{ stars(16) }}</span><span><strong>4.8 out of 5</strong>74 reviews on Capterra</span></div>
+                <div class="v7-trust-item"><span class="v7-os" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg></span><span><strong>Same as Manager.io desktop</strong>In any browser, nothing new to learn</span></div>
+            </div>
+        </div>
+        <div class="v7-hero-phone" aria-hidden="true">{{ phone() }}</div>
+    </div>
+
+    <div class="v7-stage" data-paused="false">
+        <button type="button" class="v7-pause" aria-pressed="false">Pause animation</button>
+        <div class="v7-phone" role="img" aria-label="Manager Cloud on a phone, showing the sales invoices of a demo company while the owner, bookkeeper and accountant work in it">{{ phone() }}</div>
+        <div class="lx-win" role="img" aria-label="Manager Cloud showing the sales invoices of a demo company, with the owner, the bookkeeper and the accountant all working in it at the same time">
+            <div class="win-bar" aria-hidden="true"><div class="win-dots"><span></span><span></span><span></span></div><div class="win-url"></div></div>
+            <div class="lx-app" aria-hidden="true">
+                <div class="app-tabs">
+                    <div class="app-tab">Summary</div>
+                    <div class="app-tab">Bank and Cash Accounts <span class="app-count">5</span></div>
+                    <div class="app-tab">Receipts <span class="app-count">458</span></div>
+                    <div class="app-tab">Payments <span class="app-count">954</span></div>
+                    <div class="app-tab">Customers <span class="app-count">188</span></div>
+                    <div class="app-tab on">Sales Invoices <span class="app-count">505</span></div>
+                    <div class="app-tab">Suppliers <span class="app-count">18</span></div>
+                    <div class="app-tab">Purchase Invoices <span class="app-count">256</span></div>
+                    <div class="app-tab">Inventory Items <span class="app-count">25</span></div>
+                    <div class="app-tab">Payslips <span class="app-count">89</span></div>
+                    <div class="app-tab">Reports</div>
+                </div>
+                <div class="app-main">
+                    <div class="lx-toolbar"><div class="app-title" style="margin: 0">Demo Company · Sales Invoices</div><div class="row g8"><span class="lx-search lx-hide-s">Search</span><span class="lx-newbtn">New Sales Invoice</span></div></div>
+                    <table class="app-table">
+                        <thead><tr><th class="lx-hide-s">Issue date</th><th class="lx-hide-s">Reference</th><th>Customer</th><th class="lx-hide-s">Description</th><th class="r">Invoice total</th><th class="r lx-hide-s">Balance due</th><th>Status</th></tr></thead>
+                        <tbody>
+                            <tr><td class="lx-hide-s">24/11/2026</td><td class="lx-hide-s">506</td><td>Customer D</td><td class="lx-hide-s">Consulting, November</td><td class="r">3,200.00</td><td class="r lx-hide-s">3,200.00</td><td><span class="pill-due">Due in 30 days</span></td></tr>
+                            <tr class="lx-row-edit"><td class="lx-hide-s">18/11/2026</td><td class="lx-hide-s">505</td><td>Customer A</td><td class="lx-hide-s">Website maintenance</td><td class="r">1,250.00</td><td class="r lx-hide-s">0.00</td><td><span class="pill-paid">Paid</span></td></tr>
+                            <tr><td class="lx-hide-s">12/11/2026</td><td class="lx-hide-s">504</td><td>Customer B</td><td class="lx-hide-s">Hosting, annual</td><td class="r">640.00</td><td class="r lx-hide-s">0.00</td><td><span class="pill-paid">Paid</span></td></tr>
+                            <tr><td class="lx-hide-s">05/11/2026</td><td class="lx-hide-s">503</td><td>Customer C</td><td class="lx-hide-s">Training day</td><td class="r">2,980.00</td><td class="r lx-hide-s">0.00</td><td><span class="pill-paid">Paid</span></td></tr>
+                            <tr><td class="lx-hide-s">29/10/2026</td><td class="lx-hide-s">502</td><td>Customer A</td><td class="lx-hide-s">Website maintenance</td><td class="r">415.50</td><td class="r lx-hide-s">0.00</td><td><span class="pill-paid">Paid</span></td></tr>
+                            <tr><td class="lx-hide-s">21/10/2026</td><td class="lx-hide-s">501</td><td>Customer E</td><td class="lx-hide-s">Design work</td><td class="r">1,875.00</td><td class="r lx-hide-s">875.00</td><td><span class="pill-due">Overdue 4 days</span></td></tr>
+                            <tr><td class="lx-hide-s">14/10/2026</td><td class="lx-hide-s">500</td><td>Customer B</td><td class="lx-hide-s">Hosting, setup</td><td class="r">220.00</td><td class="r lx-hide-s">0.00</td><td><span class="pill-paid">Paid</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            {{ cursor(1, "Owner") }}
+            {{ cursor(2, "Bookkeeper") }}
+            {{ cursor(3, "Accountant") }}
+        </div>
+        <div class="v7-float v7-float-team" aria-hidden="true"><h4>IN DEMO COMPANY NOW</h4>
+            <div class="v7-face"><span class="v7-av" style="background:#2952FF">OW</span><span><strong>Owner</strong><small>Sales invoices</small></span></div>
+            <div class="v7-face"><span class="v7-av" style="background:#0A6B4A">BK</span><span><strong>Bookkeeper</strong><small>Receipts</small></span></div>
+            <div class="v7-face"><span class="v7-av" style="background:#B45309">AC</span><span><strong>Accountant</strong><small>Reports</small></span></div>
+        </div>
+        <div class="v7-float v7-float-perm" aria-hidden="true"><h4>ACCOUNTANT CAN SEE</h4>
+            <div class="v7-perm"><span>Demo Company</span><span class="v7-tag ok">View and edit</span></div>
+            <div class="v7-perm"><span>Second Company</span><span class="v7-tag bl">View only</span></div>
+            <div class="v7-perm"><span>Third Company</span><span class="v7-tag no">No access</span></div>
+        </div>
+        <div class="v7-float v7-float-price" aria-hidden="true"><span class="big">59 USD</span><span class="sub">a month for everyone<br>and every business</span></div>
+    </div>
+
+    <dl class="v7-facts">
+        <div class="v7-fact"><dt>Users</dt><dd>Unlimited</dd></div>
+        <div class="v7-fact"><dt>Businesses</dt><dd>Unlimited</dd></div>
+        <div class="v7-fact"><dt>A month, for everyone</dt><dd>59 USD</dd></div>
+        <div class="v7-fact"><dt>Free trial, no card</dt><dd>14 days</dd></div>
+    </dl>
+</div>
 </section>
 
-<section class="section" id="pricing">
-    <div class="container">
-        <h2 class="section-title">Simple, Flat Pricing</h2>
-        <div class="pricing-card">
-            <div class="pricing-controls">
-                <select id="currency" aria-label="Currency">
-                    {%- for currency in currencies %}
-                    <option value="{{ currency.monthly }}">{{ currency.code }}</option>
-                    {%- endfor %}
-                </select>
-                <select id="period" aria-label="Billing period">
-                    <option value="1">per month</option>
-                    <option value="10">per year</option>
-                </select>
+<!-- Team -->
+<section id="features" class="v7-sec" aria-labelledby="features-title">
+<div class="wrap">
+    <div class="v7-head">
+        <div><span class="v7-eyebrow">Built for teams</span>
+        <h2 id="features-title">Your whole team in <em>one set of books.</em></h2></div>
+        <p>Give each person their own login, choose which businesses they see, and keep a record of every change.</p>
+    </div>
+    <div class="v7-bento">
+        <div class="v7-card w7">
+            <div class="v7-well b">
+                <div class="v7-users" role="img" aria-label="Users screen: the bookkeeper can edit both businesses, the accountant can edit Demo Company only, and staff see sales in Demo Company only">
+                    <div class="v7-users-hd" aria-hidden="true"><strong>Users</strong><span class="v7-users-n">3 people · 2 businesses</span><span class="v7-users-add">+ New user</span></div>
+                    <div class="v7-ucols" aria-hidden="true"><span>Person</span><span><i class="v7-bz a"></i>Demo Company</span><span><i class="v7-bz b"></i>Second Company</span></div>
+                    <div aria-hidden="true">
+                        <div class="v7-urow"><span class="v7-uname"><span class="v7-av" style="background:#0A6B4A;width:30px;height:30px;font-size:10px">BK</span><span><strong>Bookkeeper</strong><small>Restricted user</small></span></span><span class="v7-perm-cell ok"><i class="v7-sw on"></i>Edit</span><span class="v7-perm-cell ok"><i class="v7-sw on"></i>Edit</span></div>
+                        <div class="v7-urow sel"><span class="v7-uname"><span class="v7-av" style="background:#B45309;width:30px;height:30px;font-size:10px">AC</span><span><strong>Accountant</strong><small>Restricted user</small></span></span><span class="v7-perm-cell ok"><i class="v7-sw on"></i>Edit</span><span class="v7-perm-cell no"><i class="v7-sw"></i>Hidden</span></div>
+                        <div class="v7-urow"><span class="v7-uname"><span class="v7-av" style="background:#7A5AF8;width:30px;height:30px;font-size:10px">ST</span><span><strong>Staff</strong><small>Restricted user</small></span></span><span class="v7-perm-cell bl"><i class="v7-sw on"></i>Sales only</span><span class="v7-perm-cell no"><i class="v7-sw"></i>Hidden</span></div>
+                    </div>
+                </div>
+                <div class="v7-imp" aria-hidden="true"><span class="v7-imp-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></span><span><b>Impersonate</b><small>See what the Accountant sees</small></span></div>
             </div>
-
-            <div class="price" id="price">{{ currencies[0].monthly }} {{ currencies[0].code }}</div>
-            <div class="price-period" id="periodDisplay">per month</div>
-
-            <ul class="pricing-includes">
-                <li><strong>Unlimited Users + Unlimited Businesses</strong></li>
-                <li>No per-user pricing or fees</li>
-                <li>No per-business pricing or fees</li>
-            </ul>
-
-            <a href="{{ site.app }}/free-trial" class="btn btn-lg btn-block">Begin Free Trial</a>
-            <p class="muted pricing-note">14-day free trial. No credit card required.</p>
+            <div class="v7-card-tx"><h3>Each person sees only what you allow</h3><p>Restricted users per business, with Impersonate to check exactly what they see.</p></div>
+        </div>
+        <div class="v7-card w5">
+            <div class="v7-well g">
+                <div class="v7-ui"><ol class="v7-feed" aria-label="Recent changes">
+                    <li><span class="v7-av" style="background:#0A6B4A;width:24px;height:24px;font-size:9px" aria-hidden="true">BK</span><span>Received payment, invoice 505<small>10:42</small></span></li>
+                    <li><span class="v7-av" style="background:#2952FF;width:24px;height:24px;font-size:9px" aria-hidden="true">OW</span><span>Created invoice 506<small>10:40</small></span></li>
+                    <li><span class="v7-av" style="background:#B45309;width:24px;height:24px;font-size:9px" aria-hidden="true">AC</span><span>Locked June<small>09:15</small></span></li>
+                </ol></div>
+            </div>
+            <div class="v7-card-tx"><h3>Full change history</h3><p>Every change, who made it and when.</p></div>
+        </div>
+        <div class="v7-card sm">
+            <div class="v7-well v"><div class="v7-otp" aria-hidden="true"><span>4</span><span>8</span><span>2</span><span class="on">9</span><span>1</span><span>6</span></div></div>
+            <div class="v7-card-tx"><h3>Multi-factor sign-in</h3><p>Turn it on and a code from an authenticator app is needed at every sign-in.</p></div>
+        </div>
+        <div class="v7-card sm">
+            <div class="v7-well a"><div class="v7-ui" aria-hidden="true"><div class="v7-ui-row"><span>Lock date</span><strong>30/06/2026</strong></div><div class="v7-ui-row"><span>Earlier entries</span><span class="v7-tag no">Locked</span></div></div></div>
+            <div class="v7-card-tx"><h3>Lock closed periods</h3><p>Transactions dated on or before the lock date can’t be added, edited or deleted.</p></div>
+        </div>
+        <div class="v7-card sm">
+            <div class="v7-well g"><div class="v7-ui" aria-hidden="true"><div class="v7-ui-row"><span class="row g8"><span class="v7-av" style="width:10px;height:10px;background:#12B76A"></span>Latest version</span><span class="v7-tag ok">Automatic</span></div><div class="v7-ui-row"><span>Last backup</span><strong>Today</strong></div></div></div>
+            <div class="v7-card-tx"><h3>Backups and updates, handled</h3><p>Backed up automatically and always on the latest version.</p></div>
+        </div>
+        <div class="v7-card w6">
+            <div class="v7-well b"><div class="v7-chips" aria-label="Some of the tabs you can turn on"><span class="on">Sales invoices</span><span class="on">Bank reconciliation</span><span>Bank rules</span><span class="on">Inventory</span><span>Payslips</span><span>Fixed assets</span><span class="on">Billable time</span><span>Multi-currency</span></div></div>
+            <div class="v7-card-tx"><h3>Turn on only what you need</h3><p>Start simple, then add the tabs your business uses.</p></div>
+        </div>
+        <div class="v7-card w6 sm">
+            <div class="v7-well v"><div class="v7-devices" aria-hidden="true">
+                <div class="v7-dev lap"><i class="b"></i><i></i><i></i><i style="width:70%"></i><i></i></div>
+                <div class="v7-dev tab"><i class="b"></i><i></i><i></i><i style="width:60%"></i></div>
+                <div class="v7-dev phn"><i class="b"></i><i></i><i></i></div>
+            </div></div>
+            <div class="v7-card-tx"><h3>Any device</h3><p>Desktops, laptops, tablets and phones, in the browser. Nothing to install.</p></div>
         </div>
     </div>
+</div>
 </section>
 
-<section class="section">
-    <div class="container">
-        <h2 class="section-title">Everything Included</h2>
-        <div class="feature-grid">
-            {%- for feature in features %}
-            <div class="feature">
-                <h3>{{ feature.title }}</h3>
-                <p>{{ feature.description }}</p>
-            </div>
+<!-- Tour -->
+<section id="tour" class="v7-sec" aria-labelledby="tour-title">
+<div class="wrap">
+    <div class="v7-head solo">
+        <div><span class="v7-eyebrow">See it working</span>
+        <h2 id="tour-title"><span class="v7-line">Full online accounting software,</span> <em class="v7-line">nothing to install.</em></h2></div>
+    </div>
+    <div class="v7-tour">
+        {#- Phones get a dropdown instead of the tabs, and the tour doesn't play by itself there. #}
+        <div class="v7-tour-pick">
+            <label for="tour-select">Choose a screen</label>
+            <select id="tour-select" class="mc-select v7-tour-select" aria-controls="tour-panel">
+                {%- for t in tour %}
+                <option value="{{ t.id }}">{{ t.label }}</option>
+                {%- endfor %}
+            </select>
+        </div>
+        <div class="v7-tabs" role="group" aria-label="Choose a screen">
+            {%- for t in tour %}
+            <button type="button" class="v7-tab" data-tour="{{ t.id }}" data-alt="{{ t.alt }}" aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-controls="tour-panel"><span class="v7-tab-ic" aria-hidden="true">{{ t.n }}</span><b>{{ t.label }}</b><span class="d">{{ t.text }}</span></button>
             {%- endfor %}
+            <button type="button" class="v7-tour-stop" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>Stop the tour</button>
+        </div>
+        <div class="v7-screen">
+            <div id="tour-panel" aria-live="polite">
+                <div class="lx-win" role="img" aria-label="{{ tour[0].alt }}">
+                    <div class="win-bar" aria-hidden="true"><div class="win-dots"><span></span><span></span><span></span></div><div class="win-url"></div></div>
+                    <div class="app" aria-hidden="true" style="min-height: 340px">
+                        <div class="app-main" style="margin: 16px; padding: 22px">
+                            <div data-screen="summary">
+                                <div class="app-title">Summary</div>
+                                <div class="grid2" style="gap: 12px">
+                                    <div class="ledger"><div class="ledger-h"><span>Assets</span><span>60,261.00</span></div><div class="ledger-b"><div><span>Accounts receivable</span><span>35,565.00</span></div><div><span>Cash and cash equivalents</span><span>14,565.00</span></div><div><span>Inventory on hand</span><span>5,675.00</span></div></div></div>
+                                    <div class="ledger"><div class="ledger-h"><span>Income</span><span>21,130.00</span></div><div class="ledger-b"><div><span>Sales</span><span>20,565.00</span></div><div><span>Interest received</span><span>565.00</span></div></div></div>
+                                    <div class="ledger"><div class="ledger-h"><span>Liabilities</span><span>28,130.00</span></div><div class="ledger-b"><div><span>Accounts payable</span><span>24,565.00</span></div><div><span>Tax payable</span><span>3,565.00</span></div></div></div>
+                                    <div class="ledger"><div class="ledger-h"><span>Expenses</span><span>23,513.00</span></div><div class="ledger-b"><div><span>Accounting fees</span><span>5,656.00</span></div><div><span>Advertising and promotion</span><span>8,945.00</span></div></div></div>
+                                </div>
+                            </div>
+                            <div data-screen="invoices" hidden>
+                                <div class="app-title">Sales Invoices</div>
+                                <table class="app-table stack-s"><thead><tr><th>Issue date</th><th>Reference</th><th>Customer</th><th class="r">Amount</th><th>Status</th></tr></thead>
+                                <tbody>
+                                    <tr><td class="lx-hide-s" data-label="Issue date">18/11/2026</td><td class="lx-hide-s" data-label="Reference">505</td><td data-label="Customer">Customer A</td><td class="r" data-label="Amount">1,250.00</td><td data-label="Status"><span class="pill-due">Due in 14 days</span></td></tr>
+                                    <tr><td class="lx-hide-s" data-label="Issue date">12/11/2026</td><td class="lx-hide-s" data-label="Reference">504</td><td data-label="Customer">Customer B</td><td class="r" data-label="Amount">640.00</td><td data-label="Status"><span class="pill-paid">Paid</span></td></tr>
+                                    <tr><td class="lx-hide-s" data-label="Issue date">05/11/2026</td><td class="lx-hide-s" data-label="Reference">503</td><td data-label="Customer">Customer C</td><td class="r" data-label="Amount">2,980.00</td><td data-label="Status"><span class="pill-paid">Paid</span></td></tr>
+                                    <tr><td class="lx-hide-s" data-label="Issue date">29/10/2026</td><td class="lx-hide-s" data-label="Reference">502</td><td data-label="Customer">Customer A</td><td class="r" data-label="Amount">415.50</td><td data-label="Status"><span class="pill-paid">Paid</span></td></tr>
+                                </tbody></table>
+                            </div>
+                            <div data-screen="bank" hidden>
+                                <div class="app-title">Bank Reconciliations</div>
+                                <table class="app-table stack-s"><thead><tr><th>Date</th><th>Bank account</th><th class="r">Statement balance</th><th class="r">Balance in books</th><th class="r">Difference</th></tr></thead>
+                                <tbody>
+                                    <tr><td data-label="Date">31/10/2026</td><td data-label="Bank account">Business account</td><td class="r" data-label="Statement balance">14,565.00</td><td class="r" data-label="Balance in books">14,565.00</td><td class="r" data-label="Difference">0.00</td></tr>
+                                    <tr><td data-label="Date">30/09/2026</td><td data-label="Bank account">Business account</td><td class="r" data-label="Statement balance">12,310.40</td><td class="r" data-label="Balance in books">12,310.40</td><td class="r" data-label="Difference">0.00</td></tr>
+                                </tbody></table>
+                                <div style="margin-top: 14px; color: #404040">Import bank statements, and bank rules sort the transactions for you.</div>
+                            </div>
+                            <div data-screen="users" hidden>
+                                <div class="app-title">Users</div>
+                                <table class="app-table stack-s"><thead><tr><th>Name</th><th>Role</th><th>Businesses</th><th></th></tr></thead>
+                                <tbody>
+                                    <tr><td data-label="Name">Owner</td><td data-label="Role">Administrator</td><td data-label="Businesses">All businesses</td><td></td></tr>
+                                    <tr><td data-label="Name">Bookkeeper</td><td data-label="Role">Restricted user</td><td data-label="Businesses">Demo Company, Second Company</td><td style="color: #2F6FA7">Impersonate</td></tr>
+                                    <tr><td data-label="Name">Accountant</td><td data-label="Role">Restricted user</td><td data-label="Businesses">Demo Company</td><td style="color: #2F6FA7">Impersonate</td></tr>
+                                </tbody></table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="v7-tour-note">The same screens as the desktop edition, so there is nothing new to learn.</p>
         </div>
     </div>
+</div>
 </section>
 
-<section class="section">
-    <div class="container center">
-        <p class="strong">Existing Customer?</p>
-        <div class="hero-actions">
-            <a href="{{ site.app }}/portal" class="btn btn-secondary">Customer Portal</a>
+<!-- Pricing -->
+<section id="pricing" aria-labelledby="pricing-title">
+<div class="wrap">
+    <div class="v7-dark">
+        <div class="v7-price">
+            <div>
+                <span class="v7-eyebrow">One flat price</span>
+                <h2 id="pricing-title">One price for <em>every user and every business.</em></h2>
+                <p>No per-user fees and no per-business fees. Pay yearly and you pay for ten months. Move the sliders.</p>
+                <div class="stack g24" style="margin-top: 36px">
+                    <div class="range">
+                        <div class="range-top"><label for="users">People who need access</label><span aria-hidden="true" data-out="users">5</span></div>
+                        <input id="users" type="range" min="1" max="50" value="5" aria-valuetext="5 people">
+                    </div>
+                    <div class="range">
+                        <div class="range-top"><label for="biz">Businesses you keep books for</label><span aria-hidden="true" data-out="biz">2</span></div>
+                        <input id="biz" type="range" min="1" max="20" value="2" aria-valuetext="2 businesses">
+                    </div>
+                </div>
+            </div>
+            <div class="v7-pcard">
+                <div class="price-controls">
+                    <div class="mc-field" style="gap: 0"><label class="mc-sr-only" for="cur">Currency</label>
+                    <select id="cur" class="mc-select" style="min-height: 44px; border-radius: 12px">
+                        {%- for c in currencies %}
+                        <option value="{{ c.monthly }}">{{ c.code }}</option>
+                        {%- endfor %}
+                    </select></div>
+                    <div class="mc-seg" role="group" aria-label="Billing period">
+                        <button type="button" aria-pressed="true" data-months="1">Monthly</button>
+                        <button type="button" aria-pressed="false" data-months="10">Yearly</button>
+                    </div>
+                </div>
+                <div aria-live="polite" class="stack g16">
+                    <div class="v7-amount"><span class="n" data-out="amount">{{ currencies[0].monthly }}</span><span class="u" data-out="unit">{{ currencies[0].code }} per month</span></div>
+                    <p class="v7-same" aria-live="polite"><span class="v7-same-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span><span>Price stays the same for <b data-out="sameUsers">5 people</b> and <b data-out="sameBiz">2 businesses</b></span></p>
+                    <div class="v7-split">
+                        <div><span class="v" data-out="perUser">11.80</span><span class="k">each, for <span data-out="usersText">5 people</span></span></div>
+                        <div><span class="v" data-out="perBiz">29.50</span><span class="k">each, for <span data-out="bizText">2 businesses</span></span></div>
+                    </div>
+                </div>
+                <ul class="v7-incl">
+                    <li>{{ tick() }}Unlimited users and unlimited businesses</li>
+                    <li>{{ tick() }}Every feature of Manager.io</li>
+                    <li>{{ tick() }}Automatic backups and updates</li>
+                </ul>
+                <a class="mc-btn mc-btn-primary mc-btn-lg" href="{{ trial }}?from=cloud-pricing">Start free trial{{ arrow() }}</a>
+                <p class="t-small">14 days free. No credit card required. Cancel any time.</p>
+            </div>
         </div>
     </div>
+</div>
 </section>
 
-<section class="section" id="faq">
-    <div class="container">
-        <h2 class="section-title">Frequently Asked Questions</h2>
-        <div class="faq">
-            <details>
-                <summary>Do we pay extra for more users or businesses?</summary>
-                <p>No. We don't charge you based on how many users or businesses you add. 5 or 50, the price is the same. If you have many businesses, you can also specify which businesses are visible to which users. Great for accountants with many clients.</p>
-            </details>
-            <details>
-                <summary>Do you offer discounts?</summary>
-                <p>We strive to price our services fairly and transparently for all our customers, which is why we do not offer discounts. Our goal is to deliver exceptional value that exceeds the cost, even at full price. One flat price covers unlimited users and unlimited businesses, so what you see is what everyone pays.</p>
-            </details>
-            <details>
-                <summary>Can we cancel subscription at any time?</summary>
-                <p>You can cancel at any time without penalty or hassle. And unlike most online accounting systems which lock you in, your data is always yours — you can download all of it from the cloud whenever you want.</p>
-            </details>
-            <details>
-                <summary>How do I manage my subscription?</summary>
-                <p>Visit our <a href="{{ site.app }}/portal">customer portal</a> where you can update your billing details, view invoices or cancel subscription.</p>
-            </details>
+<!-- Reviews -->
+<section class="v7-sec" aria-labelledby="reviews-title">
+<div class="wrap">
+    <div class="v7-head">
+        <div><span class="v7-eyebrow">What users say</span>
+        <h2 id="reviews-title">Easy to use is what <em>people mention most.</em></h2></div>
+        <p>Real reviews from Capterra and Software Advice, from people who run their books on Manager.</p>
+    </div>
+    <div class="v7-reviews">
+        <div class="v7-slider" role="group" aria-roledescription="carousel" aria-label="Reviews">
+            {%- set rv = reviews[0] %}
+            <figure class="v7-slide" aria-live="polite">
+                <div class="v7-slide-top"><span class="v7-topic" data-rv="topic">{{ rv.topic }}</span><span class="v7-count" data-rv="pos">1 / {{ reviews.length }}</span></div>
+                <blockquote><span>{{ rv.pre }}<mark>{{ rv.hl }}</mark>{{ rv.post }}</span></blockquote>
+                <div class="v7-slide-foot">
+                    <figcaption class="v7-cap"><span class="v7-av v7-rv-av" data-tone="{{ rv.tone }}" aria-hidden="true">{{ rv.ini }}</span><span><strong>{{ rv.who }}</strong>{{ rv.meta }}</span></figcaption>
+                    <div class="v7-slide-nav">
+                        <button type="button" class="v7-arrow" aria-label="Previous review" data-step="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+                        <button type="button" class="v7-arrow" aria-label="Next review" data-step="1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+                    </div>
+                </div>
+                <div class="v7-dots" aria-hidden="true">{% for r in reviews %}<i data-on="{{ 'true' if loop.first else 'false' }}"></i>{% endfor %}</div>
+            </figure>
+        </div>
+        <div class="v7-side">
+            <div class="v7-score"><span class="n">4.8</span><span><span class="mc-stars" aria-hidden="true" style="gap: 3px">{{ stars(18) }}</span><small>out of 5 from 74 reviews on Capterra</small></span></div>
+            <div class="v7-praise">
+                <h3>What people praise</h3>
+                <div class="v7-praise-list" role="group" aria-label="Choose a review">
+                    {%- for r in reviews %}
+                    <button type="button" class="v7-praise-btn" aria-pressed="{{ 'true' if loop.first else 'false' }}" data-review="{{ loop.index0 }}"><span class="v7-av v7-rv-av" data-tone="{{ r.tone }}" aria-hidden="true">{{ r.ini }}</span><span><b>{{ r.topic }}</b><small>{{ r.who }}</small></span></button>
+                    {%- endfor %}
+                </div>
+            </div>
         </div>
     </div>
+    <script type="application/json" id="reviews-data">{{ reviews | dump | safe }}</script>
+</div>
 </section>
 
-<script>
-    // Annual billing costs ten months, so the price is the monthly figure times the period.
-    const currencySelect = document.getElementById("currency");
-    const periodSelect = document.getElementById("period");
+<!-- Moving from desktop -->
+<section class="v7-sec" aria-labelledby="move-title">
+<div class="wrap">
+    <div class="v7-head">
+        <div><span class="v7-eyebrow">Already on Manager desktop?</span>
+        <h2 id="move-title">Already use Manager? <em>Bring your books online.</em></h2></div>
+        <p>Your screens and your data stay the same.</p>
+    </div>
+    <ol class="v7-steps">
+        <li class="v7-step"><div class="v7-well a"><div class="v7-file" aria-hidden="true"><i></i><span>Demo Company.manager<small>Backup · 4.2 MB</small></span></div></div>
+        <div class="v7-step-tx"><span class="v7-step-n" aria-hidden="true">1</span><h3>Back up on desktop</h3><p>Save a .manager backup file.</p></div></li>
+        <li class="v7-step"><div class="v7-well b"><div class="v7-ui" aria-hidden="true"><div class="v7-ui-row"><strong>Free trial</strong><span class="v7-tag bl">14 days</span></div><div class="v7-ui-row"><span>Credit card</span><span>Not needed</span></div></div></div>
+        <div class="v7-step-tx"><span class="v7-step-n" aria-hidden="true">2</span><h3>Start the free trial</h3><p>14 days free, no credit card.</p></div></li>
+        <li class="v7-step"><div class="v7-well g"><div class="v7-bar" aria-hidden="true"><div class="t"><span>Importing Demo Company</span><span>Done</span></div><div class="tr"><i></i></div></div></div>
+        <div class="v7-step-tx"><span class="v7-step-n" aria-hidden="true">3</span><h3>Import into Cloud</h3><p>Then invite your team.</p></div></li>
+    </ol>
+    <div class="v7-two">
+        <div class="v7-mini"><span class="ic g" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-8 9 8"></path><path d="M5 10v10h14V10"></path></svg></span><h3>Your books can always come home</h3><p>Download a backup any time, with attachments, emails and the full history. It opens in the free desktop edition. If you stop using Cloud, download your data before you cancel.</p></div>
+        <div class="v7-mini"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"></path><path d="M12 17h.01"></path></svg></span><h3>Help on every screen</h3><p>The question mark on each screen opens its guide. Ask other users on the <a class="mc-link" href="https://forum.manager.io">forum</a>, or <a class="mc-link" href="/advisors/">find a local advisor</a>.</p></div>
+    </div>
+</div>
+</section>
 
-    function updatePrice() {
-        const currency = currencySelect.options[currencySelect.selectedIndex];
-        const period = periodSelect.options[periodSelect.selectedIndex];
-        document.getElementById("price").textContent = `${Number(currency.value) * Number(period.value)} ${currency.text}`;
-        document.getElementById("periodDisplay").textContent = period.text;
-    }
+<!-- FAQ -->
+<section id="faq" class="v7-sec" aria-labelledby="faq-title">
+<div class="wrap faq-wrap">
+    <div class="v7-faq-aside"><span class="v7-eyebrow">FAQ</span><h2 id="faq-title">Questions about <em>Manager Cloud</em></h2>
+        <div class="v7-help">
+            <p class="v7-help-h">Still deciding? Ask a person or read the guides.</p>
+            <a class="v7-help-row" href="https://www.manager.io/guides"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"></path><path d="M4 21V5"></path></svg></span><span><strong>Guides</strong>Step by step, for every screen</span>{{ go() }}</a>
+            <a class="v7-help-row" href="https://forum.manager.io"><span class="ic g"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></span><span><strong>Forum</strong>Ask other Manager users</span>{{ go() }}</a>
+            <a class="v7-help-row" href="/advisors/"><span class="ic a"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></span><span><strong>Advisors</strong>An accountant or bookkeeper to help</span>{{ go() }}</a>
+            <a class="v7-help-row" href="mailto:support@manager.cloud"><span class="ic v"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></span><span><strong>Email</strong>support@manager.cloud</span>{{ go() }}</a>
+        </div>
+    </div>
+    <div class="faq-list">
+        {%- for f in faqs %}
+        <details class="mc-faq"{% if loop.first %} open{% endif %}><summary>{{ f.q }}</summary><div class="mc-faq-body">{{ f.a | replace('{app}', site.app) | safe }}</div></details>
+        {%- endfor %}
+    </div>
+</div>
+</section>
 
-    currencySelect.addEventListener("change", updatePrice);
-    periodSelect.addEventListener("change", updatePrice);
-    updatePrice();
-</script>
+<!-- Final call to action -->
+<section aria-labelledby="cta-title">
+<div class="wrap">
+    <div class="v7-final" data-paused="false">
+        <button type="button" class="v7-pause v7-pause-final" aria-pressed="false">Pause animation</button>
+        <div class="v7-orbit" aria-hidden="true">
+            <span class="o o1"><span class="v7-av" style="background:#2952FF">OW</span>Owner</span>
+            <span class="o o2"><span class="v7-av" style="background:#0A6B4A">BK</span>Bookkeeper</span>
+            <span class="o o3"><span class="v7-av" style="background:#B45309">AC</span>Accountant</span>
+            <span class="o o4"><b>Unlimited</b> businesses</span>
+            <span class="o o5"><b>59 USD</b> a month</span>
+            <span class="o o6"><span class="v7-tag ok">Paid</span>Invoice 505</span>
+        </div>
+        <div class="mark" aria-hidden="true">M</div>
+        <h2 id="cta-title">Try Manager Cloud <em>free for 14 days.</em></h2>
+        <p>Unlimited users and unlimited businesses for 59 USD a month. No credit card needed.</p>
+        <div class="v7-ctas"><a class="mc-btn mc-btn-primary mc-btn-lg" href="{{ trial }}?from=cloud-footer-cta">Start free trial{{ arrow() }}</a><a class="mc-btn mc-btn-secondary mc-btn-lg" href="#pricing">See pricing</a></div>
+    </div>
+</div>
+</section>
+
+{#- Structured data: the site's name for search results, and the FAQ above. #}
+{%- set faqLd = [] %}
+{%- for f in faqs %}{% set faqLd = (faqLd.push({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a | striptags } }), faqLd) %}{% endfor %}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "WebSite", "name": site.name, "url": site.url + "/" } | dump | safe }}</script>
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqLd } | dump | safe }}</script>
