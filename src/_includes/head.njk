@@ -1,0 +1,32 @@
+{#
+    The part of <head> every page shares. Front matter read here:
+      title        shown as "<title> — Manager Cloud"
+      metaTitle    replaces the whole <title> when the page needs different wording
+      description  meta description, plain text
+      noindex      keeps the page out of search engines and out of sitemap.xml
+#}
+{%- set pageTitle = metaTitle or ((title + " — " + site.name) if title else site.name) %}
+{%- set pageUrl = site.url + page.url %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="lS32K46hfFbrlaw80ETEelcilu5iT0m2fOkHEYcuLuI" />
+    <title>{{ pageTitle }}</title>
+    {%- if description %}
+    <meta name="description" content="{{ description }}">
+    {%- endif %}
+    {%- if noindex %}
+    <meta name="robots" content="noindex, follow">
+    {%- else %}
+    <link rel="canonical" href="{{ pageUrl }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ site.name }}">
+    <meta property="og:title" content="{{ metaTitle or title or site.name }}">
+    {%- if description %}
+    <meta property="og:description" content="{{ description }}">
+    {%- endif %}
+    <meta property="og:url" content="{{ pageUrl }}">
+    <meta property="og:image" content="{{ site.url }}{{ site.image }}">
+    <meta name="twitter:card" content="summary">
+    {%- endif %}
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
