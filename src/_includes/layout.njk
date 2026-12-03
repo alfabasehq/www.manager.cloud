@@ -1,45 +1,65 @@
 <!DOCTYPE html>
 {#
-    Front matter read here (and in head.njk, which holds the shared <head>):
-      mainClass    extra classes on <main>, which is a .container unless `wide` is set
-      wide         the page lays out its own full-width sections
-    The home page has its own shell, home.njk.
+    Shell of every page: the shared <head> (head.njk), the header and the footer.
+    Front matter read here (head.njk reads more):
+      mainClass    classes on <main>. Inner pages use "page"; add "wrap" when the page does not lay out
+                   its own full-width sections, and "legal" for a narrow column of text.
 #}
+{#- Header links, the same on every page. Sign-up and the customer portal need a signed-in user, so they
+    are on my.manager.cloud (site.app).
+    Add { "label": "Moving from desktop", "href": "/desktop/" } here once the upgrade page exists. #}
+{%- set nav = [
+    { "label": "Product", "href": "/#features" },
+    { "label": "Pricing", "href": "/#pricing" },
+    { "label": "Find an accountant", "href": "/accountants/" },
+    { "label": "Customer portal", "href": site.app + "/portal" }
+] %}
 <html lang="en">
 <head>
 {% include "head.njk" %}
-    <link rel="stylesheet" href="/styles.css">
+    <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/site.css">
 </head>
 <body>
-    {# Sign-up and the customer portal need a signed-in user, so they are on my.manager.cloud (site.app). #}
-    <header class="site-header">
-        <div class="container">
-            <a href="/" class="brand">Manager<span class="brand-cloud">Cloud</span></a>
-            <nav class="site-nav">
-                <a href="/#pricing">Pricing</a>
-                <a href="/#faq">FAQ</a>
-                <a href="{{ site.app }}/portal">Customer Portal</a>
-                <a href="{{ site.app }}/free-trial" class="btn">Begin Free Trial</a>
-            </nav>
-        </div>
-    </header>
+<div class="pg mc-base v7" data-theme="light">
+    <a class="mc-skip" href="#main">Skip to content</a>
 
-    <main{% if not wide %} class="container{% if mainClass %} {{ mainClass }}{% endif %}"{% endif %}>
+    <div class="hdr-bar">
+        <header class="wrap hdr">
+            <a href="/" class="mc-logo" aria-label="Manager Cloud home"><span class="mc-logo-mark" aria-hidden="true">M</span><span class="mc-logo-word" aria-hidden="true">Manager</span><span class="mc-logo-cloud" aria-hidden="true">Cloud</span></a>
+            <nav class="nav" aria-label="Main">
+                {%- for link in nav %}
+                <a class="nav-link" href="{{ link.href }}"{% if link.href == page.url %} aria-current="page"{% endif %}>{{ link.label }}</a>
+                {%- endfor %}
+                <a class="mc-btn mc-btn-primary mc-btn-sm" href="{{ site.app }}/free-trial?from=cloud-nav">Start free trial</a>
+                <button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu-panel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+            </nav>
+        </header>
+        <nav id="menu-panel" class="menu-panel wrap" aria-label="Menu" hidden>
+            {%- for link in nav %}
+            <a href="{{ link.href }}"{% if link.href == page.url %} aria-current="page"{% endif %}>{{ link.label }}</a>
+            {%- endfor %}
+            <a class="mc-btn mc-btn-primary" href="{{ site.app }}/free-trial?from=cloud-menu">Start free trial</a>
+        </nav>
+    </div>
+
+    <main id="main"{% if mainClass %} class="{{ mainClass }}"{% endif %}>
         {{ content | safe }}
     </main>
 
-    <footer class="site-footer">
-        <div class="container">
-            <div>Manager Cloud — the cloud edition of <a href="https://www.manager.io">Manager.io</a></div>
-            <div>
-                <a href="/accountants/">Find an Accountant</a> ·
-                <a href="/advisors/">Find an Advisor</a> ·
-                <a href="https://advisors.manager.cloud">Advisor Portal</a> ·
-                <a href="/terms-of-use/">Terms of Use</a> ·
-                <a href="/privacy-policy/">Privacy Policy</a> ·
-                <a href="mailto:support@manager.cloud">support@manager.cloud</a>
-            </div>
+    <footer class="site-foot">
+        <div class="wrap foot">
+            <div class="row g8"><span class="mc-logo-mark foot-mark" aria-hidden="true">M</span>The cloud edition of <a href="https://www.manager.io" class="foot-io">Manager.io</a></div>
+            <nav aria-label="Footer">
+                <a href="/accountants/">Find an Accountant</a>
+                <a href="/advisors/">Find an Advisor</a>
+                <a href="https://advisors.manager.cloud">Advisor Portal</a>
+                <a href="/terms-of-use/">Terms of Use</a>
+                <a href="/privacy-policy/">Privacy Policy</a>
+            </nav>
         </div>
     </footer>
+</div>
+<script src="/js/site.js" defer></script>
 </body>
 </html>

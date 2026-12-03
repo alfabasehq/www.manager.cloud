@@ -2,40 +2,40 @@
 layout: layout.njk
 title: Find an Advisor
 description: Connect with experienced consultants who specialise in Manager.
-wide: true
+mainClass: page
 ---
-<div class="container center">
+<div class="wrap page-head center">
     <h1 class="page-title">Find an Advisor</h1>
     <p class="page-subtitle">Connect with experienced consultants who specialise in Manager.</p>
 </div>
 
-<section class="section">
-    <div class="container narrow">
+<section class="page-sec">
+    <div class="wrap narrow">
         {# The directory is the advisor portal's page. It posts its content height so the frame never scrolls. #}
         <iframe id="manager-advisors" class="directory-frame" src="https://advisors.manager.cloud/embed"
                 title="Advisor directory" height="600"></iframe>
     </div>
 </section>
 
-<section class="section">
-    <div class="container">
-        <h2 class="section-title">Frequently Asked Questions</h2>
-        <div class="faq">
-            <details>
+<section class="page-sec">
+    <div class="wrap">
+        <h2 class="page-h2">Frequently Asked Questions</h2>
+        <div class="page-faq">
+            <details class="mc-faq">
                 <summary>What is an advisor?</summary>
-                <p>Advisors are accountants, bookkeepers and consultants who specialise in implementing, configuring and supporting businesses that run the cloud edition.</p>
+                <div class="mc-faq-body"><p>Advisors are accountants, bookkeepers and consultants who specialise in implementing, configuring and supporting businesses that run the cloud edition.</p></div>
             </details>
-            <details>
+            <details class="mc-faq">
                 <summary>How are advisors different from accountants?</summary>
-                <p>Advisors focus on Manager itself. The accountants in our <a href="/accountants/">directory</a> offer general accounting services, while advisors bring deeper expertise in configuring Manager for complex workflows, training, migration and ongoing support. Advisors earn commission from Manager, and may also charge for their consulting services.</p>
+                <div class="mc-faq-body"><p>Advisors focus on Manager itself. The accountants in our <a class="mc-link" href="/accountants/">directory</a> offer general accounting services, while advisors bring deeper expertise in configuring Manager for complex workflows, training, migration and ongoing support. Advisors earn commission from Manager, and may also charge for their consulting services.</p></div>
             </details>
-            <details>
+            <details class="mc-faq">
                 <summary>Do advisors charge fees?</summary>
-                <p>Advisors have flexibility in how they work with clients. They earn commission from Manager for the customers they support, and may also charge for implementation, customisation, training and ongoing consulting. Contact an advisor directly to discuss their services and pricing.</p>
+                <div class="mc-faq-body"><p>Advisors have flexibility in how they work with clients. They earn commission from Manager for the customers they support, and may also charge for implementation, customisation, training and ongoing consulting. Contact an advisor directly to discuss their services and pricing.</p></div>
             </details>
-            <details>
+            <details class="mc-faq">
                 <summary>How do I become an advisor?</summary>
-                <p>Set up your profile in the <a href="https://advisors.manager.cloud">advisor portal</a>. Once you have a profile and at least one client with an active subscription assigned to you, you appear in this directory automatically.</p>
+                <div class="mc-faq-body"><p>Set up your profile in the <a class="mc-link" href="https://advisors.manager.cloud">advisor portal</a>. Once you have a profile and at least one client with an active subscription assigned to you, you appear in this directory automatically.</p></div>
             </details>
         </div>
     </div>

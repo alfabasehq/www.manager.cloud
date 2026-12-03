@@ -17,14 +17,14 @@ Pushing to `main` builds and deploys the site (`.github/workflows/pages.yml`).
 
 | Path | What it holds |
 |---|---|
-| `src/index.njk` | Home page: hero, pricing, features and FAQ. Prices are in the page's front matter |
+| `src/index.njk` | Home page: hero, pricing, features and FAQ. Prices are in the page's front matter. Its script is `public/js/home.js` |
 | `src/accountants.njk` | Accountants directory, a StoreRocket widget loaded by `public/js/accountants.js` |
 | `src/advisors.njk` | Advisor directory: the advisor portal's page in a frame, plus FAQ |
 | `src/terms-of-use.njk`, `src/privacy-policy.njk` | Legal pages |
 | `src/404.njk` | Not-found page, which also forwards the addresses that moved to the app (see below) |
-| `src/_includes/layout.njk` | Page shell: head, header and footer |
+| `src/_includes/layout.njk` | Shell of every page: header (its links are listed at the top of the file) and footer. `head.njk` is the shared `<head>` |
 | `src/_data/site.json` | Address of this site (`url`) and of the app (`app`) |
-| `public/` | Files copied to the site as they are: stylesheet, scripts, icons, `robots.txt` |
+| `public/` | Files copied to the site as they are: the stylesheet (`site.css`, one for every page), scripts, fonts, icons, `robots.txt` |
 | `eleventy.config.js` | Build configuration |
 
 ## The app
@@ -34,8 +34,7 @@ Everything that needs a signed-in user — free trial sign-up, the customer port
 `app` in `src/_data/site.json`, and every link to it is built from that one value.
 
 - This site and that app were one project, `ManagerCloud`, served from this address. The content here was
-  taken from its `wwwroot/`. `public/styles.css` is its stylesheet cut down to what the pages here use,
-  so the two look the same.
+  taken from its `wwwroot/`. The site has since been redesigned, so it no longer shares the app's look.
 - Nothing here calls the app's API. The two only link to each other.
 - The advisor directory is not this site's either: `/advisors/` frames the advisor portal's page
   (<https://advisors.manager.cloud/embed>), which posts its height so the frame can grow to fit.

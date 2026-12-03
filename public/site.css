@@ -1,5 +1,5 @@
-/* Home page styles: the Manager Cloud design system tokens and components (mc), page layout, and the
-   homepage look (v7), cut down to what the home page uses. Layout follows the page's own width through
+/* Site styles: the Manager Cloud design system tokens and components (mc), page layout, and the
+   site look (v7), cut down to what the pages here use. The inner pages have their own section at the end. Layout follows the page's own width through
    container queries on .pg, so the phone layout starts below 640px. */
 /* Plus Jakarta Sans, served from this site (SIL Open Font License, see /fonts/OFL.txt). One variable
    font covers every weight; the browser downloads only the character sets a page needs. */
@@ -793,8 +793,10 @@
 .v7-final { margin: 64px 0 48px; }
 }
 
-/* Home page shell */
-body.home { margin: 0; background: #FBFBFC; }
+/* Page shell. The footer sits at the bottom of the window on short pages. */
+body { margin: 0; background: #FBFBFC; }
+body > .pg { min-height: 100vh; display: flex; flex-direction: column; }
+.pg > main { flex: 1 0 auto; }
 .pg [hidden] { display: none !important; }
 .menu-panel { display: flex; flex-direction: column; gap: 4px; padding-top: 8px; padding-bottom: 20px; font-size: 16px; font-weight: 600; }
 .menu-panel a:not(.mc-btn) { display: flex; align-items: center; min-height: 44px; color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line); }
@@ -860,3 +862,48 @@ body.home { margin: 0; background: #FBFBFC; }
 @keyframes v7-hold-a { 0% { color: #0A6B4A; } 100% { color: var(--ink); } }
 @keyframes v7-hold-b { 0% { color: #0A6B4A; } 100% { color: var(--ink); } }
 @media (prefers-reduced-motion: reduce) { .v7-same, .v7-amount .n { animation: none !important; } }
+
+/* Inner pages: the directories, the legal pages and the not-found page. <main> has the class "page". */
+.page { padding-bottom: 96px; }
+.page-head { padding-top: 72px; }
+.page-head.center, .page-hero { text-align: center; }
+.page-title { margin: 0; font-size: 48px; line-height: 1.05; font-weight: 800; letter-spacing: -0.04em; }
+.page-subtitle { margin: 16px 0 0; font-size: 18px; line-height: 1.55; color: var(--ink-3); }
+.center .page-subtitle, .page-hero .page-subtitle { margin-left: auto; margin-right: auto; max-width: 56ch; }
+.page-sec { padding-top: 56px; }
+.v7 .wrap.narrow { max-width: 880px; }
+.page-h2 { margin: 0 0 24px; font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -0.04em; text-align: center; }
+.page-faq { max-width: 760px; margin: 0 auto; display: grid; gap: 8px; }
+.page-faq .mc-faq-body p { margin: 0; }
+.page-hero { padding-top: 112px; }
+.page-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+/* Legal pages: one narrow column of text */
+.v7 .wrap.legal { max-width: 840px; }
+.legal .page-title { padding-top: 72px; }
+.legal .page-subtitle { margin: 16px 0 40px; font-size: 16px; }
+.legal h2 { margin: 40px 0 10px; font-size: 22px; line-height: 1.25; font-weight: 800; letter-spacing: -0.02em; }
+.legal p, .legal li { color: var(--ink-2); text-wrap: pretty; }
+.legal p { margin: 0 0 14px; }
+.legal ul { margin: 0 0 14px; padding-left: 22px; }
+.legal li { margin-bottom: 6px; }
+.legal strong { color: var(--ink); }
+.legal a { color: var(--link); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.legal a:hover { text-decoration-thickness: 2px; }
+.legal code { font-family: var(--font-mono); font-size: 0.88em; }
+/* Directories: the accountants widget (StoreRocket) and the advisor portal's page in a frame */
+.directory-widget { width: 100%; min-height: 320px; }
+.directory-frame { display: block; width: 100%; border: 0; }
+.spinner-note { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0; padding: 48px 0; color: var(--ink-3); }
+.spinner { flex: none; width: 16px; height: 16px; border: 2px solid var(--line-2); border-top-color: var(--blue); border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.alert-error { margin: 0 auto; max-width: 560px; padding: 14px 18px; border-radius: var(--radius-md); background: var(--danger-bg); color: var(--danger); font-size: 15px; font-weight: 600; text-align: center; }
+@container pg (max-width: 640px) {
+.page { padding-bottom: 64px; }
+.page-head, .legal .page-title { padding-top: 40px; }
+.page-hero { padding-top: 64px; }
+.page-title { font-size: 34px; }
+.page-subtitle { font-size: 16px; }
+.page-sec { padding-top: 40px; }
+.page-h2 { font-size: 26px; }
+.page-actions .mc-btn { flex: 1 1 100%; }
+}

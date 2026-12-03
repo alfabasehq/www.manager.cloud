@@ -1,23 +1,9 @@
-// Home page behaviour: phone menu, animation pause buttons, product tour, price calculator and reviews.
+// Home page behaviour: animation pause buttons, product tour, price calculator and reviews.
 // Without this script the page still reads in full: the first tour screen, USD prices and the first review show.
 (() => {
     const $ = (sel, root = document) => root.querySelector(sel);
     const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    // Phone menu
-    const menuBtn = $(".menu-btn");
-    const menu = $("#menu-panel");
-    if (menuBtn && menu) {
-        const setMenu = (open) => {
-            menu.hidden = !open;
-            menuBtn.setAttribute("aria-expanded", String(open));
-            menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-        };
-        menuBtn.addEventListener("click", () => setMenu(menu.hidden));
-        menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
-        document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
-    }
 
     // Pause buttons: one pauses the hero animation, one the final call to action.
     $$(".v7-pause").forEach((btn) => {

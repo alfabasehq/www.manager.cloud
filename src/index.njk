@@ -1,14 +1,7 @@
 ---
-layout: home.njk
+layout: layout.njk
 metaTitle: Cloud Accounting Software – Unlimited Users & Businesses
 description: Manager Cloud is online accounting software with unlimited users and unlimited businesses for one flat 59 USD a month. Try it free for 14 days, no card.
-# Header links. {app} is replaced with site.app (my.manager.cloud).
-# Add { label: Moving from desktop, href: /desktop/ } here once the upgrade page exists.
-nav:
-  - { label: Product, href: "#features" }
-  - { label: Pricing, href: "#pricing" }
-  - { label: Find an accountant, href: /accountants/ }
-  - { label: Customer portal, href: "{app}/portal" }
 # Monthly price in each currency. A year costs ten months.
 currencies:
   - { code: USD, monthly: 59 }
@@ -448,3 +441,5 @@ faqs:
 {%- for f in faqs %}{% set faqLd = (faqLd.push({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a | striptags } }), faqLd) %}{% endfor %}
 <script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "WebSite", "name": site.name, "url": site.url + "/" } | dump | safe }}</script>
 <script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqLd } | dump | safe }}</script>
+
+<script src="/js/home.js" defer></script>
