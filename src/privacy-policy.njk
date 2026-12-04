@@ -5,7 +5,7 @@ description: What Manager Cloud collects, why, who it is shared with, and where 
 mainClass: wrap page legal
 ---
 <h1 class="page-title">Privacy Policy</h1>
-<p class="page-subtitle">Last updated 13 November 2026</p>
+<p class="page-subtitle">Last updated 4 December 2026</p>
 
 <p>This policy covers the manager.cloud website and the cloud servers we run for customers. It separates two things: information about <strong>you as a customer</strong>, and the <strong>accounting data you keep inside your cloud server</strong>, which we treat as yours and look at only in the narrow cases described below.</p>
 
@@ -15,6 +15,7 @@ mainClass: wrap page legal
     <li><strong>Billing details</strong> — name, address and any tax details you enter, plus your invoices and subscription history. Card details go straight to Stripe; we never see or store your full card number.</li>
     <li><strong>Cloud server details</strong> — your subdomain, the region you chose, and the status of the server and its subscription.</li>
     <li><strong>Your accounting data</strong> — everything you enter into your cloud server, including any files you attach and any users you invite.</li>
+    <li><strong>Website usage</strong> — which pages you visit on this site, which links you click, how you got here, and your device, browser and rough location. Google Analytics collects this.</li>
     <li><strong>Technical records</strong> — standard server logs (IP address, browser, page and time) and error diagnostics when something goes wrong.</li>
 </ul>
 
@@ -28,6 +29,7 @@ mainClass: wrap page legal
     <li><strong>Amazon Web Services</strong> — hosting, storage and backups for your cloud server, sign-in (Cognito), and the account emails we send (SES).</li>
     <li><strong>Stripe</strong> — payments, invoices and billing details.</li>
     <li><strong>Sentry</strong> — error diagnostics from the website so we can find and fix faults.</li>
+    <li><strong>Google</strong> — website analytics (Google Analytics). It never sees the accounting data in your cloud server.</li>
 </ul>
 <p>If an <strong>advisor</strong> is attached to your cloud server, they can also see your cloud server's address, the email on the account, your plan and renewal date, and your payment history — never the accounting data inside your server. You can see who is attached, and remove them, under Your Advisor in the <a href="{{ site.app }}/portal">customer portal</a>. Section 7 of the <a href="/terms-of-use/">Terms of Use</a> explains how an advisor becomes attached.</p>
 <p>If someone other than you <strong>pays for the subscription</strong>, we may give that person or organisation a copy of the data on the cloud server once we have verified that they are the payer. We email the address on the account when we do. Section 6 of the <a href="/terms-of-use/">Terms of Use</a> covers this.</p>
@@ -40,16 +42,20 @@ mainClass: wrap page legal
 <p>We don't browse the contents of your cloud server. We access it only where it is needed to keep the service running, to help with a support request you have made, to provide a copy to a verified payer of the subscription as described above, or where the law requires it. You can download all of your data at any time.</p>
 
 <h2>Cookies and tracking</h2>
-<p>We don't use advertising or analytics cookies, and there are no third-party trackers on this site. When you sign in, your session token is stored in your browser's local storage so you stay signed in; clearing your browser data signs you out. Our servers keep ordinary access logs.</p>
+<p>We use Google Analytics to count visits and see which pages are useful. It sets analytics cookies, which don't tell us who you are. In the EU and UK, analytics cookies are only set if you agree. We don't use advertising cookies. You can block or delete cookies in your browser settings. Google explains how it uses this data in <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>. When you sign in, your session token is stored in your browser's local storage so you stay signed in; clearing your browser data signs you out. Our servers keep ordinary access logs.</p>
+
+<h2>If you are in the EU or UK</h2>
+<p>Our legal basis for analytics is your consent. We set analytics cookies only if you agree, and you can withdraw your consent at any time with the Cookie settings link at the bottom of each page. Google may process analytics data in the United States; Google is certified under the EU-US Data Privacy Framework. You have the right to access, correct or delete your information, to restrict or object to how we use it, to receive a copy of it to take elsewhere, and to complain to your local data protection authority.</p>
 
 <h2>Emails</h2>
 <p>We send account and service emails — email verification, trial and billing notices, security alerts and replies to your support requests. We don't send marketing email.</p>
 
 <h2>How long we keep it</h2>
-<p>We keep your account and cloud server data while your account is active. When a subscription ends, the cloud server is stopped and its data may be deleted — we don't commit to keeping it for any particular length of time, so download your data before you cancel. Deleting a cloud server in the customer portal removes it and its data straight away. Billing and tax records are kept for as long as the law requires.</p>
+<p>We keep your account and cloud server data while your account is active. When a subscription ends, the cloud server is stopped and its data may be deleted — we don't commit to keeping it for any particular length of time, so download your data before you cancel. Deleting a cloud server in the customer portal removes it and its data straight away. Billing and tax records are kept for as long as the law requires. Website analytics data is deleted automatically after 14 months.</p>
 
 <h2>Your choices</h2>
 <p>You can view and change your account and billing details, download your data, and delete your cloud server from the <a href="{{ site.app }}/portal">customer portal</a>. To ask for a copy of what we hold about you, to correct it, or to have it deleted, email <a href="mailto:support@manager.cloud">support@manager.cloud</a>.</p>
+<p>You can turn off analytics by blocking cookies in your browser or by using <a href="https://tools.google.com/dlpage/gaoptout">Google's opt-out browser add-on</a>.</p>
 
 <h2>Security</h2>
 <p>Traffic to the site and to your cloud server is encrypted with HTTPS. Passwords are hashed, two-factor authentication is available, backups run automatically, and access to production systems is limited to the people who need it. No system is perfectly secure, so please use a strong, unique password and turn on two-factor authentication.</p>
