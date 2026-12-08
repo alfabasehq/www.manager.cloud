@@ -923,3 +923,34 @@ body > .pg { min-height: 100vh; display: flex; flex-direction: column; }
 .cookie-notice-icon { display: none; }
 .cookie-notice-actions .mc-btn { flex: 1 1 0; }
 }
+
+/* Accounting firms page (/accounting-firms/). <main> has the class "fm-page". */
+.fm-stage .lx-win { width: 68%; }
+.fm-app { display: block; }
+.fm-app .app-main { padding: 20px 24px; }
+.fm-app .lx-toolbar { justify-content: space-between; }
+.fm-app .app-title { margin: 0; }
+.fm-more { padding: 14px 12px 4px; font-size: 13px; color: var(--ink-3); }
+.v7 .fm-perm { left: auto; right: 40px; top: 72px; bottom: auto; }
+.v7 .fm-perm h4 { text-transform: uppercase; }
+.v7 .fm-price { left: auto; right: 64px; bottom: 72px; top: auto; }
+.fm-stage .ph-item { grid-template-columns: minmax(0, 1fr); }
+.fm-grow { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line-2); border-radius: 14px; overflow: hidden; font-variant-numeric: tabular-nums; text-align: left; }
+.fm-grow th, .fm-grow td { white-space: nowrap; padding: 14px 18px; border-top: 1px solid var(--line-2); }
+.fm-grow thead th { border-top: 0; background: var(--surface-alt); font-size: 13px; font-weight: 600; color: var(--ink-3); }
+.fm-grow b { color: var(--blue-ink); }
+.fm-rv { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; }
+.fm-rv-tx h2 { margin: 14px 0 0; font-size: 48px; line-height: 1.02; font-weight: 800; letter-spacing: -0.045em; }
+.fm-why { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 14px; color: var(--ink-3); }
+.fm-why li { display: flex; gap: 12px; align-items: flex-start; }
+.fm-why strong { color: var(--ink); }
+.fm-ok { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--green-50); color: #0A6B4A; margin-top: 1px; }
+@container pg (max-width: 900px) {
+.fm-stage .lx-win { width: auto; }
+.fm-rv { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
+@container pg (max-width: 640px) {
+.fm-rv-tx h2 { font-size: 34px; letter-spacing: -0.04em; }
+.fm-grow th, .fm-grow td { padding: 10px; font-size: 13px; }
+.fm-grow thead th { white-space: normal; }
+}

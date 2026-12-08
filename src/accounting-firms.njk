@@ -1,0 +1,207 @@
+---
+layout: layout.njk
+title: Manager Cloud for accounting firms
+metaTitle: Manager Cloud for Accountants and Bookkeepers | One Flat Price
+description: Keep every client business on one Manager Cloud server for 59 USD a month. Unlimited client businesses, unlimited staff and client logins, no per-client fees.
+mainClass: fm-page
+# Shown on the page and written out as FAQ structured data.
+faqs:
+  - q: What does a firm with many clients pay?
+    a: 59 USD a month per cloud server, with unlimited users and unlimited businesses. Pay yearly and you pay for ten months instead of twelve. Prices are also shown in CAD, AUD, EUR, GBP, NZD and SGD.
+  - q: Do staff and client logins cost extra?
+    a: No. Add as many users as you need and the price stays the same.
+  - q: Can my clients log in to their own books?
+    a: Yes. Add each client as a restricted user, choose which businesses they see and set what they can do in each one. Administrators see every business. Use Impersonate to check exactly what a client sees.
+  - q: How do I move a client from the desktop edition?
+    a: 'The client makes a backup with the Backup button and sends you the .manager file. In Manager Cloud, click Add Business, then Import Business. <a class="mc-link" href="https://www.manager.io/guides/import-business/">Import Business guide</a>'
+  - q: Who looks after backups and updates?
+    a: Manager Cloud backs up your data automatically and always runs the latest version, so there is no server to run and nothing to install. You can still make your own backups at any time.
+  - q: I own several businesses, not a firm. Is this for me?
+    a: Yes. The same flat price covers every business you add, so owners of several businesses pay once.
+  - q: How do I get listed in the accountants directory?
+    a: 'Only accountants who use Manager Cloud with their clients are eligible. <a class="mc-link" href="https://accountants.manager.cloud">Sign up here</a>.'
+  - q: Is there a free trial, and what happens when it ends?
+    a: Yes, 14 days with no credit card. Nothing is charged when the trial ends. If you haven’t subscribed by then, the cloud server stops and its data may be deleted.
+---
+{#- Page for accountants and bookkeepers who keep many client businesses. Not linked from the nav yet.
+    Trial links carry ?from=cloud-firms-... so Google Analytics can tell which button was clicked. #}
+{%- set trial = site.app + "/free-trial" %}
+{%- set clients = ["Client A Ltd", "Client B Trading", "Client C Builders", "Client D Café", "Client E Consulting", "Client F Imports", "Client G Dental"] %}
+{%- macro tick() %}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{% endmacro %}
+{%- macro ok() %}<span class="fm-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg></span>{% endmacro %}
+{%- macro arrow(size = 18) %}<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>{% endmacro %}
+{%- macro go() %}<svg class="go" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>{% endmacro %}
+
+<!-- Hero -->
+<section class="v7-hero" aria-labelledby="hero-title">
+<div class="wrap">
+    <div class="v7-hero-top fm-top">
+        <div>
+            <span class="v7-badge"><b>For firms</b>Accountants and bookkeepers</span>
+            <h1 id="hero-title" class="v7-h1">Every client business, <em>one flat 59 USD a month.</em></h1>
+            <p class="v7-lead">Manager Cloud doesn't charge per client or per login. Keep all your clients' books on one cloud server, give your staff and clients their own logins, and <strong>the price stays the same.</strong></p>
+            <div class="v7-ctas"><a class="mc-btn mc-btn-primary mc-btn-lg" href="{{ trial }}?from=cloud-firms-hero">Start free trial{{ arrow() }}</a><a class="mc-btn mc-btn-secondary mc-btn-lg" href="#how">How adding a client works</a></div>
+            <p class="v7-meta"><span>{{ tick() }}14 days free</span><span>{{ tick() }}No credit card</span><span>{{ tick() }}Cancel any time</span></p>
+        </div>
+    </div>
+    <div class="v7-stage fm-stage">
+        <div class="v7-phone" role="img" aria-label="Manager Cloud on a phone, showing a firm's list of client businesses">
+            <div class="ph" aria-hidden="true"><div class="ph-screen">
+                <div class="ph-status"><span>9:41</span><span class="ph-notch"></span><span>100%</span></div>
+                <div class="ph-top"><div class="ph-top-row"><span class="ph-title">Businesses</span><span class="ph-sub">147</span></div><div class="ph-faces"><span>59 USD a month for all of them</span></div></div>
+                <div class="ph-list">
+                    {%- for c in clients.slice(0, 4) %}
+                    <div class="ph-item"><b>{{ c }}</b></div>
+                    {%- endfor %}
+                </div>
+                <div class="ph-fab">Add Business</div>
+            </div></div>
+        </div>
+        <div class="lx-win" role="img" aria-label="Manager Cloud showing the list of client businesses for one accounting firm">
+            <div class="win-bar" aria-hidden="true"><div class="win-dots"><span></span><span></span><span></span></div><div class="win-url">yourfirm.manager.cloud</div></div>
+            <div class="lx-app fm-app" aria-hidden="true">
+                <div class="app-main">
+                    <div class="lx-toolbar"><div class="app-title">Businesses</div><span class="lx-newbtn">Add Business</span></div>
+                    <table class="app-table">
+                        <thead><tr><th>Business</th></tr></thead>
+                        <tbody>
+                            {%- for c in clients %}
+                            <tr><td>{{ c }}</td></tr>
+                            {%- endfor %}
+                        </tbody>
+                    </table>
+                    <div class="fm-more">and 140 more client businesses</div>
+                </div>
+            </div>
+        </div>
+        <div class="v7-float v7-float-perm fm-perm" aria-hidden="true"><h4>Client A's login can see</h4>
+            <div class="v7-perm"><span>Client A Ltd</span><span class="v7-tag ok">Has access</span></div>
+            <div class="v7-perm"><span>Client B Trading</span><span class="v7-tag no">No access</span></div>
+            <div class="v7-perm"><span>Client C Builders</span><span class="v7-tag no">No access</span></div>
+        </div>
+        <div class="v7-float v7-float-price fm-price" aria-hidden="true"><span class="big">59 USD</span><span class="sub">a month for all 147<br>client businesses</span></div>
+    </div>
+    <dl class="v7-facts">
+        <div class="v7-fact"><dt>Client businesses</dt><dd>Unlimited</dd></div>
+        <div class="v7-fact"><dt>Staff and client logins</dt><dd>Unlimited</dd></div>
+        <div class="v7-fact"><dt>A month, flat</dt><dd>59 USD</dd></div>
+        <div class="v7-fact"><dt>Free trial, no card</dt><dd>14 days</dd></div>
+    </dl>
+</div>
+</section>
+
+<!-- Price as you grow -->
+<section id="pricing" aria-labelledby="pricing-title">
+<div class="wrap">
+    <div class="v7-dark">
+        <div class="v7-price">
+            <div>
+                <span class="v7-eyebrow">One flat price</span>
+                <h2 id="pricing-title">More clients, <em>the same bill.</em></h2>
+                <p>Per-client and per-user pricing grows with your firm. Manager Cloud is 59 USD a month per cloud server, however many client businesses and logins you add. Firms already run hundreds of client businesses on it.</p>
+            </div>
+            <div class="v7-pcard">
+                <table class="fm-grow">
+                    <caption class="mc-sr-only">What each client business costs at 59 USD a month</caption>
+                    <thead><tr><th scope="col">Client businesses</th><th scope="col">Your bill</th><th scope="col">Per client</th></tr></thead>
+                    <tbody>
+                        <tr><td>10</td><td>59 USD</td><td><b>5.90 USD</b></td></tr>
+                        <tr><td>50</td><td>59 USD</td><td><b>1.18 USD</b></td></tr>
+                        <tr><td>200</td><td>59 USD</td><td><b>0.30 USD</b></td></tr>
+                    </tbody>
+                </table>
+                <ul class="v7-incl">
+                    <li>{{ tick() }}Unlimited client businesses and logins</li>
+                    <li>{{ tick() }}Every feature of Manager.io</li>
+                    <li>{{ tick() }}Pay yearly and you pay for ten months</li>
+                </ul>
+                <a class="mc-btn mc-btn-primary mc-btn-lg" href="{{ trial }}?from=cloud-firms-pricing">Start free trial{{ arrow() }}</a>
+                <p class="t-small">14 days free. No credit card required. Cancel any time.</p>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- Why firms choose Cloud, with one review -->
+<section class="v7-sec" aria-labelledby="why-title">
+<div class="wrap fm-rv">
+    <div class="fm-rv-tx"><span class="v7-eyebrow">Why firms choose Cloud</span>
+        <h2 id="why-title">Many businesses, <em>one price.</em></h2>
+        <ul class="fm-why">
+            <li>{{ ok() }}<span><strong>No server to look after.</strong> Backed up automatically and always on the latest version.</span></li>
+            <li>{{ ok() }}<span><strong>Client logins at no extra cost.</strong> Each client sees only the businesses you give them.</span></li>
+            <li>{{ ok() }}<span><strong>Lock finished periods.</strong> Set a lock date so closed periods can’t be changed.</span></li>
+            <li>{{ ok() }}<span><strong>Work from any device.</strong> Office, home or a client’s desk, in the browser.</span></li>
+        </ul>
+    </div>
+    <div class="v7-slider">
+        <figure class="v7-slide">
+            <div class="v7-slide-top"><span class="v7-topic">Many businesses, one price</span></div>
+            <blockquote><span>[Multi-company] is extremely helpful compared with alternatives that <mark>tend to charge per organization.</mark></span></blockquote>
+            <div class="v7-slide-foot">
+                <figcaption class="v7-cap"><span class="v7-av v7-rv-av" data-tone="blue" aria-hidden="true">MD</span><span><strong>Managing Director</strong>Capterra, February 2021</span></figcaption>
+            </div>
+        </figure>
+    </div>
+</div>
+</section>
+
+<!-- How adding a client works -->
+<section id="how" class="v7-sec" aria-labelledby="how-title">
+<div class="wrap">
+    <div class="v7-head">
+        <div><span class="v7-eyebrow">Adding a client</span>
+            <h2 id="how-title">A client on the desktop edition? <em>Bring their books in.</em></h2></div>
+        <p>The same backup file that moves books between computers moves them into Cloud.</p>
+    </div>
+    <ol class="v7-steps">
+        <li class="v7-step"><div class="v7-well a"><div class="v7-file" aria-hidden="true"><i></i><span>Client D Café.manager<small>Backup file</small></span></div></div>
+            <div class="v7-step-tx"><span class="v7-step-n" aria-hidden="true">1</span><h3>The client makes a backup</h3><p>The Backup button on their desktop saves a .manager file.</p></div></li>
+        <li class="v7-step"><div class="v7-well b"><div class="v7-ui" aria-hidden="true"><div class="v7-ui-row"><strong>Add Business</strong><span class="v7-tag bl">Import Business</span></div><div class="v7-ui-row"><span>Create New Business</span><span></span></div></div></div>
+            <div class="v7-step-tx"><span class="v7-step-n" aria-hidden="true">2</span><h3>You import it</h3><p>Add Business, then Import Business. New clients start with Create New Business.</p></div></li>
+        <li class="v7-step"><div class="v7-well g"><div class="v7-ui" aria-hidden="true"><div class="v7-ui-row"><strong>Client D Café</strong><span class="v7-tag ok">Has access</span></div><div class="v7-ui-row"><span>Other clients</span><span class="v7-tag no">No access</span></div></div></div>
+            <div class="v7-step-tx"><span class="v7-step-n" aria-hidden="true">3</span><h3>Give them a login</h3><p>Add them as a restricted user and choose what they see.</p></div></li>
+    </ol>
+    <div class="v7-two">
+        <div class="v7-mini"><span class="ic g" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-8 9 8"></path><path d="M5 10v10h14V10"></path></svg></span><h3>Get listed in the accountants directory</h3><p>Only accountants who use Manager Cloud with their clients can be listed in the <a class="mc-link" href="/accountants/">Find an accountant</a> directory, where businesses look for help. <a class="mc-link" href="https://accountants.manager.cloud">Sign up</a></p></div>
+        <div class="v7-mini"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"></path><path d="M12 17h.01"></path></svg></span><h3>Or become an advisor</h3><p>Advisors specialise in setting up, configuring and supporting businesses that run Manager Cloud. <a class="mc-link" href="/advisors/">About advisors</a></p></div>
+    </div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="v7-sec" aria-labelledby="faq-title">
+<div class="wrap faq-wrap">
+    <div class="v7-faq-aside"><span class="v7-eyebrow">FAQ</span><h2 id="faq-title">Questions from <em>accounting firms</em></h2>
+        <div class="v7-help">
+            <p class="v7-help-h">Still deciding? Ask a person or read the guides.</p>
+            <a class="v7-help-row" href="https://www.manager.io/guides"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"></path><path d="M4 21V5"></path></svg></span><span><strong>Guides</strong>Step by step, for every screen</span>{{ go() }}</a>
+            <a class="v7-help-row" href="https://forum.manager.io"><span class="ic g"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></span><span><strong>Forum</strong>Ask other Manager users</span>{{ go() }}</a>
+            <a class="v7-help-row" href="mailto:support@manager.cloud"><span class="ic v"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></span><span><strong>Email</strong>support@manager.cloud</span>{{ go() }}</a>
+        </div>
+    </div>
+    <div class="faq-list">
+        {%- for f in faqs %}
+        <details class="mc-faq"{% if loop.first %} open{% endif %}><summary>{{ f.q }}</summary><div class="mc-faq-body">{{ f.a | safe }}</div></details>
+        {%- endfor %}
+    </div>
+</div>
+</section>
+
+<!-- Final call to action -->
+<section aria-labelledby="cta-title">
+<div class="wrap">
+    <div class="v7-final">
+        <div class="mark" aria-hidden="true">M</div>
+        <h2 id="cta-title">All your clients, <em>one flat price.</em></h2>
+        <p>Unlimited client businesses and logins for 59 USD a month. Try it free for 14 days, no credit card needed.</p>
+        <div class="v7-ctas"><a class="mc-btn mc-btn-primary mc-btn-lg" href="{{ trial }}?from=cloud-firms-footer-cta">Start free trial{{ arrow() }}</a><a class="mc-btn mc-btn-secondary mc-btn-lg" href="/">See Manager Cloud</a></div>
+    </div>
+</div>
+</section>
+
+{#- Structured data: the FAQ above. #}
+{%- set faqLd = [] %}
+{%- for f in faqs %}{% set faqLd = (faqLd.push({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a | striptags } }), faqLd) %}{% endfor %}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqLd } | dump | safe }}</script>
