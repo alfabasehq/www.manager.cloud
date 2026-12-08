@@ -1,0 +1,243 @@
+---
+layout: layout.njk
+title: Moving from Manager desktop to Cloud
+metaTitle: Move from Manager Desktop to Manager Cloud in 4 Steps
+description: Bring your Manager.io desktop books to Manager Cloud. Back up each business, start the 14-day free trial and import. 59 USD a month for unlimited users and businesses.
+mainClass: mv-page
+# Shown on the page and written out as FAQ structured data. {app} is replaced with site.app.
+faqs:
+  - q: Do I pay anything to try it?
+    a: 'No. The trial is 14 days with no credit card, and nothing is charged when it ends. If you need more time, you can extend the trial once by 14 days in the <a class="mc-link" href="{app}/portal">customer portal</a>.'
+  - q: Will my attachments and emails come across?
+    a: Yes, if Attachments and Emails stay ticked when you make the backup. They are ticked by default. History, the audit trail, works the same way.
+  - q: Can I keep using desktop after I move?
+    a: Desktop and Cloud do not sync. After the import they are separate copies, so changes in one don't show in the other. Pick Cloud as the place you keep your books.
+  - q: I keep books for many businesses. How does that work?
+    a: Back up and import each business. One cloud server holds unlimited businesses and users for the same 59 USD a month.
+  - q: Where is my data kept?
+    a: 'In the region you pick at sign-up: N. Virginia, Ireland, Singapore, Sydney, Frankfurt or Cape Town. Your business data stays in that region. Sign-in and billing records are kept in the US.'
+  - q: What happens if I don't subscribe?
+    a: 'Nothing is charged. When the trial ends, the cloud server stops and its data may be deleted. To keep going, click <b>Start Subscription</b> in the <a class="mc-link" href="{app}/portal">customer portal</a> before the trial ends.'
+---
+{#- Upgrade page for people who use the free Manager.io desktop edition. Every step follows a Manager.io guide.
+    Trial links carry ?from=cloud-desktop-... so Google Analytics can tell which button was clicked. #}
+{%- set trial = site.app + "/free-trial" %}
+{%- macro tick() %}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{% endmacro %}
+{%- macro cross() %}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"></path></svg>{% endmacro %}
+{%- macro lock() %}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>{% endmacro %}
+{%- macro arrow(size = 18) %}<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>{% endmacro %}
+{%- macro go() %}<svg class="go" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>{% endmacro %}
+{%- macro guide(href, label) %}<a class="mv-guide" href="{{ href }}">{{ label }}{{ arrow(14) }}</a>{% endmacro %}
+
+<!-- Hero -->
+<section class="v7-hero" aria-labelledby="hero-title">
+<div class="wrap">
+    <div class="v7-hero-top mv-hero-top">
+        <div>
+            <span class="v7-badge"><b>Desktop</b>Moving from Manager.io desktop</span>
+            <h1 id="hero-title" class="v7-h1">Bring your Manager books <em>to the cloud.</em></h1>
+            <p class="v7-lead">The same Manager you use on desktop, in the browser, for your whole team. Move each business with a backup file. <strong>One flat price</strong> covers every user and every business.</p>
+            <div class="v7-ctas"><a class="mc-btn mc-btn-primary mc-btn-lg" href="{{ trial }}?from=cloud-desktop-hero">Start free trial{{ arrow() }}</a><a class="mc-btn mc-btn-secondary mc-btn-lg" href="#steps">See the 4 steps</a></div>
+            <p class="v7-meta"><span>{{ tick() }}14 days free</span><span>{{ tick() }}No credit card</span><span>{{ tick() }}Cancel any time</span></p>
+        </div>
+        <div class="mv-hero-vis">
+            <div class="v7-well b mv-hero-well mv-anim" data-paused="false">
+                <p class="mc-sr-only">Animation: a desktop backup file of Demo Company moves into a Manager Cloud server and is imported.</p>
+                <button type="button" class="v7-pause mv-pause" aria-pressed="false">Pause animation</button>
+                <span class="mv-chip" aria-hidden="true">On your computer</span>
+                <div class="v7-file mv-src" aria-hidden="true"><i></i><span>Demo Company (2026-11-30).manager<small>Backup with attachments, emails and history</small></span></div>
+                <div class="mv-down" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></div>
+                <div class="mv-fly" aria-hidden="true"><i></i></div>
+                <span class="mv-chip" aria-hidden="true">yourname.manager.cloud</span>
+                <div class="v7-ui mv-biz" aria-hidden="true">
+                    <div class="v7-ui-row"><strong>Businesses</strong><span class="mv-btn mv-addbtn">Add Business</span></div>
+                    <div class="v7-ui-row"><span>Second Company</span><span></span></div>
+                    <div class="v7-ui-row mv-swap">
+                        <div class="mv-l1 v7-bar"><div class="t"><span>Importing Demo Company</span><span>Import</span></div><div class="tr"><i></i></div></div>
+                        <div class="mv-l2"><span>Demo Company</span><span class="v7-tag ok">Imported</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <dl class="v7-facts">
+        <div class="v7-fact"><dt>From desktop backup to Cloud</dt><dd>4 steps</dd></div>
+        <div class="v7-fact"><dt>A .manager backup for each business</dt><dd>1 file</dd></div>
+        <div class="v7-fact"><dt>A month, every user and business</dt><dd>59 USD</dd></div>
+        <div class="v7-fact"><dt>Free, no credit card</dt><dd>14 days</dd></div>
+    </dl>
+</div>
+</section>
+
+<!-- The move, step by step -->
+<section id="steps" class="v7-sec" aria-labelledby="steps-title">
+<div class="wrap">
+    <div class="v7-head">
+        <div><span class="v7-eyebrow">The move, step by step</span>
+        <h2 id="steps-title">Four steps <em>from desktop to Cloud.</em></h2></div>
+        <p>Each step follows the Manager.io guides, linked under it. Got more than one business? Repeat steps 1 and 4 for each one.</p>
+    </div>
+    <ol class="v7-steps mv-steps">
+        <li class="v7-step">
+            <div class="v7-well a"><div class="v7-ui mv-dlg" aria-hidden="true">
+                <div class="v7-ui-row"><strong>Backup</strong><span>Demo Company</span></div>
+                <div class="v7-ui-row mv-check"><i class="mv-box"></i><span>Attachments</span></div>
+                <div class="v7-ui-row mv-check"><i class="mv-box"></i><span>Emails</span></div>
+                <div class="v7-ui-row mv-check"><i class="mv-box"></i><span>History</span></div>
+                <div class="v7-ui-row"><span class="mv-btn">Backup</span></div>
+            </div></div>
+            <div class="v7-step-tx"><span class="v7-step-n" aria-hidden="true">1</span><h3>Back up on desktop</h3><p>Open the business and click <b>Backup</b>, top right of the Summary screen. Attachments, emails and history are ticked by default. You get one .manager file.</p></div>
+            <div class="mv-step-foot">{{ guide("https://www.manager.io/guides/backup", "Backup guide") }}</div>
+        </li>
+        <li class="v7-step">
+            <div class="v7-well b"><div class="v7-ui mv-dlg" aria-hidden="true">
+                <div class="v7-ui-row"><strong>Start Free Trial</strong><span class="v7-tag bl">14 days</span></div>
+                <div class="v7-ui-row mv-field"><span>Email</span><span class="mv-in">you@example.com</span></div>
+                <div class="v7-ui-row mv-field"><span>Password</span><span class="mv-in">••••••••••</span></div>
+                <div class="v7-ui-row mv-field"><span>Code from email</span><span class="mv-in">• • • • • •</span></div>
+            </div></div>
+            <div class="v7-step-tx"><span class="v7-step-n" aria-hidden="true">2</span><h3>Start the free trial</h3><p>Go to my.manager.cloud/free-trial. Enter your email, create a password and type in the code we email you. No credit card.</p></div>
+            <div class="mv-step-foot">{{ guide(trial + "?from=cloud-desktop-steps", "Free trial page") }}</div>
+        </li>
+        <li class="v7-step">
+            <div class="v7-well v"><div class="v7-ui mv-dlg" aria-hidden="true">
+                <div class="v7-ui-row mv-field"><span>Subdomain</span><span class="mv-in">yourname<em>.manager.cloud</em></span></div>
+                <div class="v7-ui-row"><span>Available</span><span class="v7-tag ok">Yes</span></div>
+                <div class="v7-ui-row mv-field"><span>Region</span><span class="mv-in mv-sel">Frankfurt</span></div>
+                <div class="v7-ui-row"><span class="mv-btn">Create Site</span></div>
+            </div></div>
+            <div class="v7-step-tx"><span class="v7-step-n" aria-hidden="true">3</span><h3>Pick your address and region</h3><p>Choose a subdomain of 3 to 30 letters or numbers. The fastest region is picked for you, and your data stays there. Click <b>Create Site</b>.</p></div>
+        </li>
+        <li class="v7-step">
+            <div class="v7-well g"><div class="v7-ui mv-dlg" aria-hidden="true">
+                <div class="v7-ui-row mv-crumb"><span>Businesses</span><span>Add Business</span><strong>Import Business</strong></div>
+                <div class="v7-ui-row mv-field"><span>File</span><span class="mv-in mv-in-wide">Demo Company (2026-11-30).manager</span></div>
+                <div class="v7-ui-row mv-ui-bar"><div class="v7-bar"><div class="t"><span>Importing</span><span>Done</span></div><div class="tr"><i></i></div></div></div>
+            </div></div>
+            <div class="v7-step-tx"><span class="v7-step-n" aria-hidden="true">4</span><h3>Import your business</h3><p>Sign in to your cloud server. On the <b>Businesses</b> tab, click <b>Add Business</b>, then <b>Import Business</b>. Choose the .manager file and click <b>Import</b>.</p></div>
+            <div class="mv-step-foot">{{ guide("https://www.manager.io/guides/import-business", "Import Business guide") }}</div>
+        </li>
+    </ol>
+    <div class="mv-notes">
+        <div class="mv-note"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1.5"></rect><rect x="3" y="14" width="18" height="6" rx="1.5"></rect></svg></span><p><strong>Many businesses?</strong> Back up and import each one. One cloud server holds as many businesses as you need.</p></div>
+        <div class="mv-note"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg></span><p><strong>Large file?</strong> Unticking attachments makes the backup smaller, but they won't come across.</p></div>
+    </div>
+</div>
+</section>
+
+<!-- What comes with you -->
+<section class="v7-sec" aria-labelledby="carry-title">
+<div class="wrap">
+    <div class="v7-head">
+        <div><span class="v7-eyebrow">What comes with you</span>
+        <h2 id="carry-title">Your books arrive <em>the way you left them.</em></h2></div>
+        <p>One backup file holds the business. Cloud opens it with the same screens and reports you know from desktop.</p>
+    </div>
+    <div class="v7-bento">
+        <div class="v7-card w7">
+            <div class="v7-well g mv-carry"><ul class="v7-incl mv-incl">
+                <li>{{ tick() }}Transactions</li>
+                <li>{{ tick() }}Customers and suppliers</li>
+                <li>{{ tick() }}Inventory items</li>
+                <li>{{ tick() }}Settings</li>
+                <li>{{ tick() }}Attachments <small>if ticked</small></li>
+                <li>{{ tick() }}Emails <small>if ticked</small></li>
+                <li>{{ tick() }}History <small>if ticked</small></li>
+            </ul></div>
+            <div class="v7-card-tx"><h3>Everything in the backup</h3><p>Transactions, customers, suppliers, inventory items and settings. Attachments, emails and history come too, as long as they stay ticked when you back up.</p></div>
+        </div>
+        <div class="v7-card w5">
+            <div class="v7-well b"><div class="v7-ui" aria-hidden="true">
+                <div class="v7-ui-row"><strong>Manager Cloud</strong><span class="v7-tag ok">Latest version</span></div>
+                <div class="v7-ui-row"><span>Updates</span><span>Automatic</span></div>
+                <div class="v7-ui-row"><span>Desktop backups</span><span>Always import</span></div>
+            </div></div>
+            <div class="v7-card-tx"><h3>Always the latest version</h3><p>Cloud runs the latest version automatically, so a backup from your desktop always imports. {{ guide("https://www.manager.io/guides/newer-version-required", "Guide") }}</p></div>
+        </div>
+    </div>
+    <div class="v7-two">
+        <div class="v7-mini"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11M4 7l3-3M4 7l3 3"></path><path d="M20 17H9M20 17l-3-3M20 17l-3 3"></path></svg></span><h3>Desktop and Cloud don't sync</h3><p>After the import they are two separate copies. Keep working in Cloud from then on, so you don't end up with two versions of your books.</p></div>
+        <div class="v7-mini"><span class="ic g" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M19 8v6M16 11h6"></path></svg></span><h3>Then add your team</h3><p>Desktop is for one person. In Cloud, click <b>New User</b> for each person, give restricted users only the businesses they need, and use <b>Impersonate</b> to check what they see. {{ guide("https://www.manager.io/guides/users", "Users guide") }}</p></div>
+    </div>
+</div>
+</section>
+
+<!-- Pricing -->
+<section id="pricing" aria-labelledby="pricing-title">
+<div class="wrap">
+    <div class="v7-dark mv-pricing">
+        <div class="v7-head mv-pricing-head">
+            <div><span class="v7-eyebrow">One flat price</span>
+            <h2 id="pricing-title">59 USD a month. <em>Every user, every business.</em></h2></div>
+            <p>Per cloud server, with no per-user or per-business fees. Pay yearly and you pay for ten months.</p>
+        </div>
+        <div class="mv-plans">
+            <div class="mv-plan">
+                <span class="v7-tag no">Today · Desktop</span>
+                <p class="mv-plan-price"><b>Free</b></p>
+                <ul class="mv-plan-list">
+                    <li>{{ tick() }}Same Manager screens</li>
+                    <li class="off">{{ cross() }}Single user</li>
+                    <li class="off">{{ cross() }}No remote access</li>
+                </ul>
+                <a class="mv-plan-move" href="#steps"><span class="v7-file"><i></i><span>Your business.manager<small>Backup from desktop</small></span></span><span class="mv-plan-move-tx">Moves to Cloud in 4 steps{{ arrow(14) }}</span></a>
+            </div>
+            <div class="mv-plan mv-plan-cloud">
+                <div class="mv-plan-top"><span class="v7-tag bl">Manager Cloud</span><span class="v7-tag ok">14 days free</span></div>
+                <p class="mv-plan-price"><b>59 USD</b>a month</p>
+                <ul class="mv-scale" aria-label="The price is the same for any team size">
+                    <li class="mv-scale-row"><span class="v7-stack" aria-hidden="true"><span class="v7-av" style="background:#2952FF">OW</span></span><span class="mv-scale-tx"><b>1 person</b> · 1 business</span><span class="mv-scale-p">{{ lock() }}59 USD</span></li>
+                    <li class="mv-scale-row"><span class="v7-stack" aria-hidden="true"><span class="v7-av" style="background:#2952FF">OW</span><span class="v7-av" style="background:#0A6B4A">BK</span><span class="v7-av" style="background:#B45309">AC</span></span><span class="mv-scale-tx"><b>5 people</b> · 3 businesses</span><span class="mv-scale-p">{{ lock() }}59 USD</span></li>
+                    <li class="mv-scale-row"><span class="v7-stack" aria-hidden="true"><span class="v7-av" style="background:#2952FF">OW</span><span class="v7-av" style="background:#0A6B4A">BK</span><span class="v7-av" style="background:#B45309">AC</span><span class="v7-av more">+</span></span><span class="mv-scale-tx"><b>50 people</b> · 200 businesses</span><span class="mv-scale-p">{{ lock() }}59 USD</span></li>
+                </ul>
+                <ul class="mv-plan-list">
+                    <li>{{ tick() }}Unlimited users and businesses</li>
+                    <li>{{ tick() }}Restricted users and Impersonate</li>
+                    <li>{{ tick() }}In the browser, always the latest version</li>
+                </ul>
+                <div class="mv-plan-cta"><a class="mc-btn mc-btn-primary mc-btn-lg" href="{{ trial }}?from=cloud-desktop-pricing">Start free trial{{ arrow() }}</a><span>No credit card</span></div>
+            </div>
+        </div>
+        <div class="mv-firm"><span class="v7-stack" aria-hidden="true"><span class="v7-av" style="background:#7A5AF8">AF</span><span class="v7-av" style="background:#2952FF">C1</span><span class="v7-av" style="background:#0A6B4A">C2</span><span class="v7-av more">+</span></span><p><strong>Accounting firm?</strong> Hundreds of client businesses on one cloud server still cost 59 USD a month.</p></div>
+    </div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="v7-sec" aria-labelledby="faq-title">
+<div class="wrap faq-wrap">
+    <div class="v7-faq-aside"><span class="v7-eyebrow">FAQ</span><h2 id="faq-title">Questions about <em>moving</em></h2>
+        <div class="v7-help">
+            <p class="v7-help-h">Still deciding? Ask a person or read the guides.</p>
+            <a class="v7-help-row" href="https://www.manager.io/guides"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"></path><path d="M4 21V5"></path></svg></span><span><strong>Guides</strong>Step by step, for every screen</span>{{ go() }}</a>
+            <a class="v7-help-row" href="https://forum.manager.io"><span class="ic g"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></span><span><strong>Forum</strong>Ask other Manager users</span>{{ go() }}</a>
+            <a class="v7-help-row" href="/advisors/"><span class="ic a"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></span><span><strong>Advisors</strong>An accountant or bookkeeper to help</span>{{ go() }}</a>
+            <a class="v7-help-row" href="mailto:support@manager.cloud"><span class="ic v"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></span><span><strong>Email</strong>support@manager.cloud</span>{{ go() }}</a>
+        </div>
+    </div>
+    <div class="faq-list">
+        {%- for f in faqs %}
+        <details class="mc-faq"{% if loop.first %} open{% endif %}><summary>{{ f.q }}</summary><div class="mc-faq-body">{{ f.a | replace('{app}', site.app) | safe }}</div></details>
+        {%- endfor %}
+    </div>
+</div>
+</section>
+
+<!-- Final call to action -->
+<section aria-labelledby="cta-title">
+<div class="wrap">
+    <div class="v7-final">
+        <div class="mark" aria-hidden="true">M</div>
+        <h2 id="cta-title">Move your first business <em>free for 14 days.</em></h2>
+        <p>Back up on desktop, start the trial and import. No credit card needed.</p>
+        <div class="v7-ctas"><a class="mc-btn mc-btn-primary mc-btn-lg" href="{{ trial }}?from=cloud-desktop-footer-cta">Start free trial{{ arrow() }}</a><a class="mc-btn mc-btn-secondary mc-btn-lg" href="#steps">See the 4 steps</a></div>
+    </div>
+</div>
+</section>
+
+{#- Structured data: the FAQ above. #}
+{%- set faqLd = [] %}
+{%- for f in faqs %}{% set faqLd = (faqLd.push({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a | replace('{app}', site.app) | striptags } }), faqLd) %}{% endfor %}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqLd } | dump | safe }}</script>
+
+<script src="/js/desktop.js" defer></script>
