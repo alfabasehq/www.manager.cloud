@@ -1005,6 +1005,8 @@ body > .pg { min-height: 100vh; display: flex; flex-direction: column; }
 .mv-firm .v7-stack { display: inline-flex; flex: none; }
 .v7-dark .mv-firm p { margin: 0; font-size: 16px; }
 .mv-firm strong { color: #FFFFFF; }
+.mv-firm-link { color: #FFFFFF; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.mv-firm-link:hover { color: #C7D2FE; }
 /* Hero animation: the backup file drops into the Businesses list and is imported (7 s loop) */
 .mv-anim { position: relative; padding-bottom: 64px; }
 .v7-well.mv-anim > .mv-pause { position: absolute; width: auto; height: auto; top: auto; left: auto; right: 16px; bottom: 16px; align-self: auto; z-index: 4; }
