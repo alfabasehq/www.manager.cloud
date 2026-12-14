@@ -6,11 +6,12 @@
                    its own full-width sections, and "legal" for a narrow column of text.
 #}
 {#- Header links, the same on every page. Sign-up and the customer portal need a signed-in user, so they
-    are on my.manager.cloud (site.app).
-    Add { "label": "Moving from desktop", "href": "/desktop/" } here once the upgrade page exists. #}
+    are on my.manager.cloud (site.app). Links to /desktop/ carry data-track-location for the desktop_click event
+    (analytics.njk). #}
 {%- set nav = [
     { "label": "Product", "href": "/#features" },
     { "label": "Pricing", "href": "/#pricing" },
+    { "label": "Moving from desktop", "href": "/desktop/" },
     { "label": "Find an accountant", "href": "/accountants/" },
     { "label": "Customer portal", "href": site.app + "/portal" }
 ] %}
@@ -30,7 +31,7 @@
             <a href="/" class="mc-logo" aria-label="Manager Cloud home"><span class="mc-logo-mark" aria-hidden="true">M</span><span class="mc-logo-word" aria-hidden="true">Manager</span><span class="mc-logo-cloud" aria-hidden="true">Cloud</span></a>
             <nav class="nav" aria-label="Main">
                 {%- for link in nav %}
-                <a class="nav-link" href="{{ link.href }}"{% if link.href == page.url %} aria-current="page"{% endif %}>{{ link.label }}</a>
+                <a class="nav-link" href="{{ link.href }}"{% if link.href == page.url %} aria-current="page"{% endif %}{% if link.href == "/desktop/" %} data-track-location="cloud-nav"{% endif %}>{{ link.label }}</a>
                 {%- endfor %}
                 <a class="mc-btn mc-btn-primary mc-btn-sm" href="{{ site.app }}/free-trial?from=cloud-nav">Start free trial</a>
                 <button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu-panel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
@@ -38,7 +39,7 @@
         </header>
         <nav id="menu-panel" class="menu-panel wrap" aria-label="Menu" hidden>
             {%- for link in nav %}
-            <a href="{{ link.href }}"{% if link.href == page.url %} aria-current="page"{% endif %}>{{ link.label }}</a>
+            <a href="{{ link.href }}"{% if link.href == page.url %} aria-current="page"{% endif %}{% if link.href == "/desktop/" %} data-track-location="cloud-menu"{% endif %}>{{ link.label }}</a>
             {%- endfor %}
             <a class="mc-btn mc-btn-primary" href="{{ site.app }}/free-trial?from=cloud-menu">Start free trial</a>
         </nav>
