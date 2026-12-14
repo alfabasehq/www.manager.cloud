@@ -12,6 +12,8 @@
                      "menu", "footer", the section id, or "page_content"
       link_url       where the link goes
       link_text      the link's visible text
+    Clicks on links to the Moving from desktop page (/desktop/) send desktop_click with the same parameters.
+    A data-track-location attribute on a link sets its link_location (cloud-nav, cloud-menu, cloud-home-moving, ...).
 #}
 {%- if page.url != "/404.html" %}
     <script>
@@ -90,6 +92,7 @@
             if (!european || choice === "granted") load();
 
             function locationOf(link) {
+                if (link.getAttribute("data-track-location")) return link.getAttribute("data-track-location");
                 var from = null;
                 try { from = new URL(link.href).searchParams.get("from"); } catch (e) {}
                 if (from) return from;
@@ -102,9 +105,14 @@
 
             document.addEventListener("click", function (event) {
                 var link = event.target.closest && event.target.closest("a[href]");
-                if (!link || link.hostname !== "my.manager.cloud") return;
-                var name = /^\/free-trial(\/|$)/.test(link.pathname) ? "trial_click"
-                    : /^\/portal(\/|$)/.test(link.pathname) ? "portal_click" : null;
+                if (!link) return;
+                var name = null;
+                if (link.hostname === "my.manager.cloud") {
+                    name = /^\/free-trial(\/|$)/.test(link.pathname) ? "trial_click"
+                        : /^\/portal(\/|$)/.test(link.pathname) ? "portal_click" : null;
+                } else if (link.hostname === location.hostname && /^\/desktop\/?$/.test(link.pathname)) {
+                    name = "desktop_click";
+                }
                 if (!name) return;
                 gtag("event", name, {
                     link_location: locationOf(link),
