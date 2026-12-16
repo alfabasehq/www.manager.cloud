@@ -1,10 +1,24 @@
-// QuickBooks Online comparison page (/alternatives/quickbooks-online/): the price calculator.
-// QuickBooks Online US list prices a month (checked 16 Dec 2026): [max users, plan, price].
+// Price calculator on the comparison pages (/alternatives/...).
+// Each page passes its own prices in <script type="application/json" id="qb-data">:
+//   name      the other product
+//   unit      what it calls a business, [one, many]
+//   plans     [{ name, price, users, max, extra }], US list prices a month for one business
+//             users: people included, extra: price for each person above that, max: most people allowed
+//   none      { plan, verdict } when no plan fits that many people
+//   several   optional, added to the saving for more than one business
+// When the total is 59 USD or less, one person is pointed to the free desktop edition (#qb-free).
+// With plan buttons (radios named qb-pick) the visitor picks the plan. Without them, the first plan that fits is used.
 (() => {
   const users = document.getElementById("qb-users");
   const biz = document.getElementById("qb-biz");
-  if (!users || !biz) return;
-  const plans = [[1, "Simple Start", 38], [3, "Essentials", 85], [5, "Plus", 140], [25, "Advanced", 340]];
+  const source = document.getElementById("qb-data");
+  if (!users || !biz || !source) return;
+  const data = JSON.parse(source.textContent);
+  const picks = [...document.querySelectorAll("input[name=qb-pick]")];
+  const free = document.getElementById("qb-free");
+  const flat = 59;
+  const alone = "Working alone? The Manager desktop edition is free.";
+  const steady = "Manager Cloud stays at 59 USD a month, whatever the number of people and businesses.";
   const fmt = (n) => n.toLocaleString("en-US");
   const set = (id, text) => { document.getElementById(id).textContent = text; };
 
@@ -16,22 +30,29 @@
     users.setAttribute("aria-valuetext", u === 1 ? "1 person" : `${u} people`);
     biz.setAttribute("aria-valuetext", b === 1 ? "1 business" : `${b} businesses`);
 
-    const plan = plans.find((p) => u <= p[0]);
+    const fits = (p) => !p.max || u <= p.max;
+    const plan = (picks.length ? [data.plans[picks.find((p) => p.checked).value]] : data.plans).find(fits);
+    free.hidden = true;
     if (!plan) {
-      set("qb-plan", "No plan for more than 25 users");
+      set("qb-plan", data.none.plan);
       set("qb-price", "—");
-      set("qb-verdict", "Advanced, the largest QuickBooks Online plan, is for up to 25 users. Manager Cloud has no user limit.");
+      set("qb-verdict", data.none.verdict);
       return;
     }
-    const total = plan[2] * b;
-    set("qb-plan", `${plan[1]} plan${b > 1 ? ` × ${b} companies` : ", 1 company"}`);
+    const extra = plan.extra ? Math.max(0, u - plan.users) : 0;
+    const total = (plan.price + extra * (plan.extra || 0)) * b;
+    const people = extra ? ` + ${extra} extra ${extra === 1 ? "person" : "people"}` : "";
+    set("qb-plan", `${plan.name} plan${people}${b > 1 ? ` × ${b} ${data.unit[1]}` : `, 1 ${data.unit[0]}`}`);
     set("qb-price", `${fmt(total)} USD`);
-    set("qb-verdict", total > 59
-      ? `${fmt(total - 59)} USD less a month with Manager Cloud, or ${fmt((total - 59) * 12)} USD a year.`
-      : "For one person and one business, QuickBooks Online costs less. Manager Cloud costs less once you add a second business, or a second person who isn't your accountant.");
+    if (total > flat) {
+      const saving = `${fmt(total - flat)} USD less a month with Manager Cloud, or ${fmt((total - flat) * 12)} USD a year.`;
+      set("qb-verdict", b > 1 && data.several ? `${saving} ${data.several}` : saving);
+    } else {
+      free.hidden = u > 1;
+      set("qb-verdict", u > 1 ? steady : alone);
+    }
   };
 
-  users.addEventListener("input", update);
-  biz.addEventListener("input", update);
+  for (const el of [users, biz, ...picks]) el.addEventListener("input", update);
   update();
 })();

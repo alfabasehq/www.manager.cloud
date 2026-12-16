@@ -1,0 +1,68 @@
+---
+layout: layout.njk
+permalink: /alternatives/freshbooks/
+title: Manager Cloud vs FreshBooks
+metaTitle: FreshBooks Alternative | Manager Cloud vs FreshBooks
+description: "Compare Manager Cloud with FreshBooks. Manager Cloud is 59 USD a month for unlimited users and unlimited businesses. FreshBooks charges 11 USD a month for each team member and a subscription for each business."
+mainClass: fm-page qb-page
+# FreshBooks US facts checked 16 Dec 2026 on freshbooks.com/pricing and the support articles on pricing, team members, businesses and contacting support.
+# Select has no public price, so it is left out of the calculator.
+# Check them again before each release.
+alt:
+  slug: freshbooks
+  name: FreshBooks
+  h1: "A FreshBooks alternative"
+  h1em: "with every user included."
+  lead: "FreshBooks charges for each team member, and each business has its own subscription."
+  range: "23 to 70 USD"
+  rangeNote: "23, 43 or 70 USD by plan, for each business, plus 11 USD for each team member. Select has a custom price."
+  why: "More people,"
+  # How the bill grows: businesses in each row, and the price of one.
+  grow:
+    plan: "FreshBooks Plus, 4 people"
+    each: 76
+    steps: [1,2,3,5]
+    note: "List prices. Plus is 43 USD, and 3 team members are 33 USD."
+  # plan, users and biz are where the calculator starts. line and total are its result there.
+  calc:
+    plan: 1
+    users: 4
+    biz: 2
+    line: "Plus plan + 3 extra people × 2 businesses"
+    total: 152
+    intro: "FreshBooks adds 11 USD a month for each team member, in each business."
+    note: "You plus your team, not counting your accountant. FreshBooks US list prices a month, before offers: Lite 23 USD (5 clients), Plus 43 USD (50 clients), Premium 70 USD (unlimited clients). Each team member is 11 USD. Paying yearly takes 10% off."
+    data:
+      name: FreshBooks
+      unit: ["business","businesses"]
+      plans:
+        - { name: Lite, price: 23, users: 1, extra: 11 }
+        - { name: Plus, price: 43, users: 1, extra: 11 }
+        - { name: Premium, price: 70, users: 1, extra: 11 }
+  # mc and alt are the short answers, mcn and altn the notes under them. tags lists FreshBooks plans.
+  rows:
+    - { k: "Users", ic: users, mc: "Unlimited", mcn: "Same price for every login", alt: "11 USD a month for each team member" }
+    - { k: "Businesses", ic: businesses, mc: "Unlimited", mcn: "All on one subscription", alt: "One per subscription", altn: "Each business has its own subscription" }
+    - { k: "Accountants", ic: accountant, mc: "No limit", mcn: "Choose which businesses each one sees", alt: "Up to 10 for each business", tags: ["Plus","Premium","Select"] }
+    - { k: "Clients", ic: plans, mc: "No client tiers", mcn: "One plan with every feature", alt: "Limited by plan", tags: ["Lite: 5","Plus: 50","Premium: unlimited","Select: unlimited"] }
+    - { k: "Accounting reports", ic: reports, mc: "Included", mcn: "General ledger and trial balance", alt: "Not on Lite", tags: ["Plus","Premium","Select"] }
+    - { k: "Supplier bills", ic: bills, mc: "Included", alt: "On two plans", tags: ["Premium","Select"] }
+    - { k: "Project profitability", ic: projects, mc: "Included", alt: "On two plans", tags: ["Premium","Select"] }
+  source: "FreshBooks facts from <a class=\"mc-link\" href=\"https://www.freshbooks.com/pricing\">freshbooks.com/pricing</a> and its help articles on <a class=\"mc-link\" href=\"https://support.freshbooks.com/hc/en-us/articles/227253008-How-do-I-add-and-manage-businesses-in-my-account\">businesses</a>, <a class=\"mc-link\" href=\"https://support.freshbooks.com/hc/en-us/articles/227346507-How-do-I-invite-and-manage-team-members\">team members</a> and <a class=\"mc-link\" href=\"https://support.freshbooks.com/hc/en-us/articles/360006873232-What-is-the-pricing\">plans</a>."
+  trademark: "FreshBooks is a trademark of 2ndSite Inc. Manager is not affiliated with FreshBooks."
+# Shown on the page and written out as FAQ structured data.
+faqs:
+  - q: "Is Manager Cloud cheaper than FreshBooks?"
+    a: "On FreshBooks Plus, yes, once you have two team members or a second business. You and 2 team members are 65 USD a month, and two businesses are 86 USD before any team members. Manager Cloud is 59 USD a month whatever the number of users and businesses."
+  - q: "What if I work alone?"
+    a: "Use the <a class='mc-link' href='https://www.manager.io/download'>Manager desktop edition</a>. It's free, has every feature and works without an internet connection. When more people need access, move to Manager Cloud: back up each business on desktop and import it into Cloud."
+  - q: "Do I pay more for more businesses?"
+    a: "No. 59 USD a month per cloud server covers unlimited users and unlimited businesses. In FreshBooks, each business has its own subscription, and team members aren't shared between businesses."
+  - q: "Can my accountant or bookkeeper log in?"
+    a: "Yes. Add them as a restricted user and choose which businesses they see. There is no user limit."
+  - q: "Is there a free trial, and what happens when it ends?"
+    a: "Yes, and no credit card is needed. You get 14 days, and nothing is charged when the trial ends. If you haven’t subscribed by then, the cloud server stops and its data may be deleted."
+  - q: "What if I want to leave later?"
+    a: "Download a backup of any business at any time, with attachments, emails and the full history. It opens in the free Manager desktop edition. If you stop using Cloud, download your data before you cancel."
+---
+{% include "alternative.njk" %}
