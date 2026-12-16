@@ -802,6 +802,51 @@ body > .pg { min-height: 100vh; display: flex; flex-direction: column; }
 .menu-panel a:not(.mc-btn) { display: flex; align-items: center; min-height: 44px; color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line); }
 .menu-panel a:not(.mc-btn):hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .menu-panel .mc-btn { margin-top: 12px; }
+/* The open menu covers the page below the header and both are solid, so the page neither shows through nor scrolls. */
+.v7 .menu-panel { position: absolute; top: 100%; left: 0; right: 0; max-width: none; height: calc(100vh - 77px); height: calc(100dvh - 77px); box-sizing: border-box; padding-bottom: 88px; overflow-y: auto; overscroll-behavior: contain; background: var(--ground); }
+.v7 .hdr-bar:has(.menu-panel:not([hidden])) { background: var(--ground); backdrop-filter: none; }
+.menu-panel > * { flex: none; }
+.menu-group-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink-2); font: inherit; text-align: left; cursor: pointer; }
+.menu-group-btn svg { color: var(--ink-3); transition: transform .2s ease; }
+.menu-group-btn[aria-expanded="true"] { border-bottom-color: transparent; }
+.menu-group-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+/* Opens by growing the grid row; hidden from the keyboard while closed. */
+.menu-group { display: grid; grid-template-rows: 0fr; visibility: hidden; margin-top: -4px; transition: grid-template-rows .2s ease, visibility .2s; }
+.menu-group > div { overflow: hidden; min-height: 0; padding-left: 16px; }
+.menu-group-btn[aria-expanded="true"] + .menu-group { grid-template-rows: 1fr; visibility: visible; border-bottom: 1px solid var(--line); }
+.menu-panel .menu-group a:not(.mc-btn) { border: 0; color: var(--ink-3); font-size: 15px; text-decoration: none; }
+.menu-panel .menu-group a:not(.mc-btn):hover { color: var(--ink); }
+.menu-panel .menu-group a[aria-current="page"]:not(.mc-btn) { color: var(--blue); }
+.menu-group a:focus-visible { outline-offset: -2px; }
+.menu-btn-close, .menu-btn[aria-expanded="true"] .menu-btn-open { display: none; }
+.menu-btn[aria-expanded="true"] .menu-btn-close { display: inline; }
+@media (max-width: 1100px) { html:has(.menu-panel:not([hidden])) { overflow: hidden; } }
+@media (prefers-reduced-motion: reduce) { .menu-group, .menu-group-btn svg { transition: none; } }
+/* Dropdown in the header */
+.nav-group { position: relative; }
+.nav-group-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--ink-2); font: inherit; white-space: nowrap; cursor: pointer; }
+.nav-group-btn:hover, .nav-group-btn[aria-expanded="true"], .nav-group-btn[aria-current] { color: var(--text); }
+.nav-group-btn[aria-expanded="false"][aria-current] span { text-decoration: underline; text-decoration-color: var(--link); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.nav-group-btn svg { transition: transform .15s ease; }
+.nav-group-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+/* The padding bridges the gap to the button, so the panel stays open while the pointer crosses it. */
+.nav-drop { position: absolute; top: 100%; left: -10px; padding-top: 24px; animation: nav-drop .15s ease; }
+.nav-drop[hidden] { display: none; }
+.nav-drop .nav-rows { width: 336px; box-sizing: border-box; padding: 8px; background: #FFFFFF; border: 1px solid var(--line-2); border-radius: var(--radius-lg); box-shadow: var(--shadow-float); }
+@keyframes nav-drop { from { opacity: 0; transform: translateY(-4px); } }
+/* Rows with an icon. The text under each link is outside the <a>;
+   the link's ::after makes the whole row clickable. */
+.nav-rows { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+.nav-row { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 10px; transition: background-color .15s ease; }
+.nav-row:hover, .nav-row:focus-within, .nav-row:has([aria-current]) { background: var(--panel); }
+.nav-row-icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--blue-50); color: var(--blue); transition: background-color .15s ease; }
+.nav-row:hover .nav-row-icon, .nav-row:focus-within .nav-row-icon, .nav-row:has([aria-current]) .nav-row-icon { background: #FFFFFF; }
+.pg .nav-row a:not(.mc-btn) { display: block; min-height: 0; padding: 0; border: 0; color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.4; text-decoration: none; }
+.nav-row a::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
+.nav-row a:focus-visible { outline: none; }
+.nav-row a:focus-visible::after { outline: 2px solid var(--focus); outline-offset: -2px; }
+.nav-row p { margin: 1px 0 0; font-size: 13px; font-weight: 500; line-height: 1.4; color: var(--ink-3); }
+@media (prefers-reduced-motion: reduce) { .nav-group-btn svg, .nav-row, .nav-row-icon { transition: none; } .nav-drop { animation: none; } }
 @container pg (min-width: 1101px) { .menu-panel { display: none !important; } }
 .site-foot { border-top: 1px solid rgba(11,20,36,.09); }
 .foot-mark { width: 24px; height: 24px; font-size: 15px; border-radius: 6px; }
@@ -813,7 +858,7 @@ body > .pg { min-height: 100vh; display: flex; flex-direction: column; }
 /* Between phone and full desktop the header links don't fit on one line, so the menu button takes over there too. */
 .nav a { white-space: nowrap; }
 @container pg (max-width: 1100px) {
-.nav a.nav-link { display: none; }
+.nav a.nav-link, .nav-group { display: none; }
 .menu-btn { display: inline-flex; }
 .v7-stage .app-table .lx-hide-s { display: none; }
 }
@@ -919,9 +964,12 @@ body > .pg { min-height: 100vh; display: flex; flex-direction: column; }
 .cookie-notice-actions { flex: none; display: flex; gap: 10px; }
 .foot a[hidden] { display: none; }
 @media (max-width: 640px) {
-.cookie-notice { flex-direction: column; align-items: stretch; gap: 14px; padding: 16px; }
-.cookie-notice-icon { display: none; }
-.cookie-notice-actions .mc-btn { flex: 1 1 0; }
+.cookie-notice { left: 0; right: 0; bottom: 0; gap: 12px; padding: 6px 12px; border-width: 1px 0 0; border-radius: 0; font-size: 13px; line-height: 1.4; }
+.cookie-notice-icon, .cookie-notice-more { display: none; }
+.cookie-notice-text p { display: inline; }
+.cookie-notice-text .cookie-notice-title { font-size: 13px; }
+.cookie-notice-actions { gap: 8px; }
+.cookie-notice-actions .mc-btn { min-width: 76px; padding-left: 10px; padding-right: 10px; }
 }
 
 /* Moving from desktop page (/desktop/). <main> has the class "mv-page". */

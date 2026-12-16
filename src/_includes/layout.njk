@@ -7,14 +7,22 @@
 #}
 {#- Header links, the same on every page. Sign-up and the customer portal need a signed-in user, so they
     are on my.manager.cloud (site.app). Links to /desktop/ carry data-track-location for the desktop_click event
-    (analytics.njk). #}
+    (analytics.njk). An entry with "links" is a dropdown in the header and a row that opens in the phone menu. #}
 {%- set nav = [
     { "label": "Product", "href": "/#features" },
     { "label": "Pricing", "href": "/#pricing" },
-    { "label": "Moving from desktop", "href": "/desktop/" },
-    { "label": "Find an accountant", "href": "/accountants/" },
+    { "label": "Who it's for", "links": [
+        { "label": "Moving from desktop", "href": "/desktop/", "icon": "move", "text": "Bring your desktop books online" },
+        { "label": "For accounting firms", "href": "/accounting-firms/", "icon": "firm", "text": "One price for all your clients" },
+        { "label": "Find an accountant", "href": "/accountants/", "icon": "find", "text": "Accountants who know Manager" }
+    ] },
     { "label": "Customer portal", "href": site.app + "/portal" }
 ] %}
+{%- set navIcons = {
+    "move": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-1M8 20h8M12 16v4M18 10V3M15 6l3-3 3 3"></path></svg>',
+    "firm": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12.5h18M12 11v3"></path></svg>',
+    "find": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7" r="4"></circle><path d="M3 21v-1a6 6 0 0 1 6-6h1.5"></path><circle cx="16.5" cy="16.5" r="3"></circle><path d="M18.7 18.7L21 21"></path></svg>'
+} %}
 <html lang="en">
 <head>
 {% include "head.njk" %}
@@ -31,15 +39,41 @@
             <a href="/" class="mc-logo" aria-label="Manager Cloud home"><span class="mc-logo-mark" aria-hidden="true">M</span><span class="mc-logo-word" aria-hidden="true">Manager</span><span class="mc-logo-cloud" aria-hidden="true">Cloud</span></a>
             <nav class="nav" aria-label="Main">
                 {%- for link in nav %}
-                <a class="nav-link" href="{{ link.href }}"{% if link.href == page.url %} aria-current="page"{% endif %}{% if link.href == "/desktop/" %} data-track-location="cloud-nav"{% endif %}>{{ link.label }}</a>
+                {%- if link.links %}
+                {%- set isCurrent = false %}
+                {%- for item in link.links %}{% if item.href == page.url %}{% set isCurrent = true %}{% endif %}{% endfor %}
+                <div class="nav-group">
+                    <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-drop"{% if isCurrent %} aria-current="true"{% endif %}><span>{{ link.label }}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+                    <div id="nav-drop" class="nav-drop" hidden>
+                        <ul class="nav-rows">
+                            {%- for item in link.links %}
+                            <li class="nav-row"><span class="nav-row-icon" aria-hidden="true">{{ navIcons[item.icon] | safe }}</span><div><a href="{{ item.href }}" aria-describedby="nav-drop-{{ item.icon }}"{% if item.href == page.url %} aria-current="page"{% endif %}{% if item.href == "/desktop/" %} data-track-location="cloud-nav"{% endif %}>{{ item.label }}</a><p id="nav-drop-{{ item.icon }}">{{ item.text }}</p></div></li>
+                            {%- endfor %}
+                        </ul>
+                    </div>
+                </div>
+                {%- else %}
+                <a class="nav-link" href="{{ link.href }}"{% if link.href == page.url %} aria-current="page"{% endif %}>{{ link.label }}</a>
+                {%- endif %}
                 {%- endfor %}
                 <a class="mc-btn mc-btn-primary mc-btn-sm" href="{{ site.app }}/free-trial?from=cloud-nav">Start free trial</a>
-                <button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu-panel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+                <button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu-panel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-btn-open" d="M4 7h16M4 12h16M4 17h16"></path><path class="menu-btn-close" d="M6 6l12 12M18 6L6 18"></path></svg></button>
             </nav>
         </header>
         <nav id="menu-panel" class="menu-panel wrap" aria-label="Menu" hidden>
             {%- for link in nav %}
-            <a href="{{ link.href }}"{% if link.href == page.url %} aria-current="page"{% endif %}{% if link.href == "/desktop/" %} data-track-location="cloud-menu"{% endif %}>{{ link.label }}</a>
+            {%- if link.links %}
+            {%- set isCurrent = false %}
+            {%- for item in link.links %}{% if item.href == page.url %}{% set isCurrent = true %}{% endif %}{% endfor %}
+            <button type="button" class="menu-group-btn" aria-expanded="{{ "true" if isCurrent else "false" }}" aria-controls="menu-group">{{ link.label }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+            <div id="menu-group" class="menu-group"><div>
+                {%- for item in link.links %}
+                <a href="{{ item.href }}"{% if item.href == page.url %} aria-current="page"{% endif %}{% if item.href == "/desktop/" %} data-track-location="cloud-menu"{% endif %}>{{ item.label }}</a>
+                {%- endfor %}
+            </div></div>
+            {%- else %}
+            <a href="{{ link.href }}"{% if link.href == page.url %} aria-current="page"{% endif %}>{{ link.label }}</a>
+            {%- endif %}
             {%- endfor %}
             <a class="mc-btn mc-btn-primary" href="{{ site.app }}/free-trial?from=cloud-menu">Start free trial</a>
         </nav>
