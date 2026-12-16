@@ -9,14 +9,14 @@ mainClass: fm-page qb-page
 faqs:
   - q: Is Manager Cloud cheaper than QuickBooks Online?
     a: Yes, once you need more than one user, not counting your accountant, or keep books for more than one business. Manager Cloud is 59 USD a month whatever the number of users and businesses.
-  - q: Is QuickBooks Online ever the better choice?
-    a: For one person with one business, QuickBooks Online costs less. Simple Start is 38 USD a month and includes access for 2 accountants, and there is also a Free plan for 1 user. QuickBooks also includes phone support and a mobile app on paid plans. Manager Cloud help is the guides, the forum, advisors and email, and it runs in your phone's browser.
+  - q: What if I work alone?
+    a: "Use the <a class='mc-link' href='https://www.manager.io/download'>Manager desktop edition</a>. It's free, has every feature and works without an internet connection. When more people need access, move to Manager Cloud: back up each business on desktop and import it into Cloud."
   - q: Do I pay more for more businesses?
     a: No. 59 USD a month per cloud server covers unlimited users and unlimited businesses. In QuickBooks Online, each company you create needs its own paid subscription.
   - q: Can my accountant or bookkeeper log in?
     a: Yes. Add them as a restricted user and choose which businesses they see. There is no user limit.
   - q: Is there a free trial, and what happens when it ends?
-    a: Yes, 14 days with no credit card. Nothing is charged when the trial ends. If you haven’t subscribed by then, the cloud server stops and its data may be deleted.
+    a: "Yes, and no credit card is needed. You get 14 days, and nothing is charged when the trial ends. If you haven’t subscribed by then, the cloud server stops and its data may be deleted."
   - q: What if I want to leave later?
     a: Download a backup of any business at any time, with attachments, emails and the full history. It opens in the free Manager desktop edition. If you stop using Cloud, download your data before you cancel.
 ---
@@ -30,13 +30,9 @@ faqs:
 {%- set rows = [
     { "k": "Users", "ic": '<circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.6a6.5 6.5 0 0 1 3 5.4"></path>', "mc": "Unlimited", "mcn": "Same price for every login", "qb": "Limited by plan", "tags": ["Simple Start: 1", "Essentials: 3", "Plus: 5", "Advanced: 25"] },
     { "k": "Businesses", "ic": '<path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"></path><path d="M15 9h3a2 2 0 0 1 2 2v10M2 21h20M8 7.5h3M8 12h3M8 16.5h3"></path>', "mc": "Unlimited", "mcn": "All on one subscription", "qb": "One per subscription", "qbn": "Each company needs its own paid subscription" },
-    { "k": "Your accountant", "ic": '<rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"></path>', "mc": "Add them as a user", "mcn": "Choose which businesses they see", "qb": "2 accountants", "qbn": "On paid plans, 3 on Advanced" },
-    { "k": "Who sees what", "ic": '<path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"></path><circle cx="12" cy="12" r="3"></circle>', "mc": "Restricted users per business", "mcn": "Impersonate shows what each person sees", "qb": "Custom user permissions", "tags": ["Advanced"] },
-    { "k": "Inventory", "ic": '<path d="M12 2.5l8.5 4.7v9.6L12 21.5l-8.5-4.7V7.2z"></path><path d="M3.5 7.2L12 12l8.5-4.8M12 12v9.5"></path>', "mc": "Included", "qb": "On two plans", "tags": ["Plus", "Advanced"] },
-    { "k": "Payroll", "ic": '<rect x="2.5" y="6" width="19" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle><path d="M6 12h.01M18 12h.01"></path>', "mc": "Employees and payslips", "mcn": "Included", "qb": "Optional add-on" },
-    { "k": "Free trial", "ic": '<rect x="3.5" y="5" width="17" height="16" rx="2"></rect><path d="M3.5 10h17M8 2.5V6M16 2.5V6"></path>', "mc": "14 days", "mcn": "No credit card", "qb": "30 days" },
-    { "k": "Phones and tablets", "ic": '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"></rect><path d="M11 18h2"></path>', "mc": "In the browser", "mcn": "Nothing to install", "qb": "Mobile app", "qbn": "On paid plans" },
-    { "k": "Help", "ic": '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path>', "mc": "Guides, forum, advisors and email", "mcn": "A guide on every screen", "qb": "Phone support", "qbn": "On paid plans" }
+    { "k": "Accountants", "ic": '<rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"></path>', "mc": "No limit", "mcn": "Choose which businesses each one sees", "qb": "Up to 2", "qbn": "On paid plans, 3 on Advanced" },
+    { "k": "Who sees what", "ic": '<path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"></path><circle cx="12" cy="12" r="3"></circle>', "mc": "Included", "mcn": "Restricted users for each business", "qb": "Custom permissions on one plan", "tags": ["Advanced"] },
+    { "k": "Inventory", "ic": '<path d="M12 2.5l8.5 4.7v9.6L12 21.5l-8.5-4.7V7.2z"></path><path d="M3.5 7.2L12 12l8.5-4.8M12 12v9.5"></path>', "mc": "Included", "qb": "On two plans", "tags": ["Plus", "Advanced"] }
 ] %}
 {%- macro tick() %}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{% endmacro %}
 {%- macro ok() %}<span class="fm-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg></span>{% endmacro %}
@@ -158,7 +154,7 @@ faqs:
                             <tr><td>Manager Cloud<small>Unlimited users and businesses</small></td><td><b>59 USD</b></td></tr>
                         </tbody>
                     </table>
-                    <p class="v7-same"><span class="v7-same-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span><span id="qb-verdict">221 USD less a month with Manager Cloud, or 2,652 USD a year.</span></p>
+                    <p class="v7-same"><span class="v7-same-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span><span><span id="qb-verdict">221 USD less a month with Manager Cloud, or 2,652 USD a year.</span> <a id="qb-free" class="mc-link" href="https://www.manager.io/download" hidden>Get the free desktop edition</a></span></p>
                 </div>
                 <ul class="v7-incl">
                     <li>{{ tick() }}Unlimited users and unlimited businesses</li>
@@ -218,10 +214,10 @@ faqs:
     </div>
     <div class="v7-slider">
         <figure class="v7-slide">
-            <div class="v7-slide-top"><span class="v7-topic">Better than QuickBooks</span></div>
-            <blockquote><span>I've used Quickbooks/Quicken and <mark>Manager is miles ahead for what I want.</mark></span></blockquote>
+            <div class="v7-slide-top"><span class="v7-topic">Many businesses, one price</span></div>
+            <blockquote><span>[Multi-company] is extremely helpful compared with alternatives that <mark>tend to charge per organization.</mark></span></blockquote>
             <div class="v7-slide-foot">
-                <figcaption class="v7-cap"><span class="v7-av v7-rv-av" data-tone="blue" aria-hidden="true">NS</span><span><strong>Norman S.</strong>Non-profit, Software Advice, August 2018</span></figcaption>
+                <figcaption class="v7-cap"><span class="v7-av v7-rv-av" data-tone="blue" aria-hidden="true">MD</span><span><strong>Managing Director</strong>Capterra, February 2021</span></figcaption>
             </div>
         </figure>
     </div>
@@ -260,6 +256,7 @@ faqs:
 </div>
 </section>
 
+<script type="application/json" id="qb-data">{"name":"QuickBooks Online","unit":["company","companies"],"plans":[{"name":"Simple Start","price":38,"max":1},{"name":"Essentials","price":85,"max":3},{"name":"Plus","price":140,"max":5},{"name":"Advanced","price":340,"max":25}],"none":{"plan":"No plan for more than 25 users","verdict":"Advanced, the largest QuickBooks Online plan, is for up to 25 users. Manager Cloud has no user limit."}}</script>
 <script src="/js/compare.js" defer></script>
 
 {#- Structured data: the FAQ above. #}

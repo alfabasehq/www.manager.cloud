@@ -1,0 +1,263 @@
+{#- Body of the comparison pages in src/alternatives/. Each page passes its own facts in `alt` and `faqs`.
+    The QuickBooks Online page has its own file, src/quickbooks-online-alternative.njk.
+    alt.calc.line and alt.calc.total must match what js/compare.js works out for the starting plan, users and businesses.
+    Trial links carry ?from=cloud-<slug>-... so Google Analytics can tell which button was clicked. #}
+{%- set trial = site.app + "/free-trial" %}
+{%- set businesses = ["Demo Company", "Second Company", "Third Company", "Fourth Company", "Fifth Company"] %}
+{%- set people = alt.calc.users + " people" %}
+{%- set icons = {
+    "users": '<circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.6a6.5 6.5 0 0 1 3 5.4"></path>',
+    "businesses": '<path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"></path><path d="M15 9h3a2 2 0 0 1 2 2v10M2 21h20M8 7.5h3M8 12h3M8 16.5h3"></path>',
+    "accountant": '<rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"></path>',
+    "access": '<path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"></path><circle cx="12" cy="12" r="3"></circle>',
+    "inventory": '<path d="M12 2.5l8.5 4.7v9.6L12 21.5l-8.5-4.7V7.2z"></path><path d="M3.5 7.2L12 12l8.5-4.8M12 12v9.5"></path>',
+    "projects": '<path d="M3 6.5a2 2 0 0 1 2-2h4.5l2 2.5H19a2 2 0 0 1 2 2V17.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>',
+    "expenses": '<rect x="2.5" y="6" width="19" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle><path d="M6 12h.01M18 12h.01"></path>',
+    "reports": '<path d="M4 4v16h16M8.5 16v-4M13 16V8M17.5 16v-6"></path>',
+    "bills": '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9.5 8h5M9.5 12h5"></path>',
+    "plans": '<path d="M12 3l9 5-9 5-9-5z"></path><path d="M3 12.5l9 5 9-5"></path>',
+    "currency": '<circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path>'
+} %}
+{%- macro tick() %}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{% endmacro %}
+{%- macro ok() %}<span class="fm-ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg></span>{% endmacro %}
+{%- macro arrow(size = 18) %}<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>{% endmacro %}
+{%- macro go() %}<svg class="go" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>{% endmacro %}
+
+<!-- Hero -->
+<section class="v7-hero" aria-labelledby="hero-title">
+<div class="wrap">
+    <div class="v7-hero-top fm-top">
+        <div>
+            <span class="v7-badge"><b>Compare</b>Manager Cloud vs {{ alt.name }}</span>
+            <h1 id="hero-title" class="v7-h1">{{ alt.h1 }} <em>{{ alt.h1em }}</em></h1>
+            <p class="v7-lead">{{ alt.lead }} Manager Cloud is 59 USD a month and <strong>covers your whole team and all your businesses.</strong></p>
+            <div class="v7-ctas"><a class="mc-btn mc-btn-primary mc-btn-lg" href="{{ trial }}?from=cloud-{{ alt.slug }}-hero">Start free trial{{ arrow() }}</a><a class="mc-btn mc-btn-secondary mc-btn-lg" href="#pricing">Work out your price</a></div>
+            <p class="v7-meta"><span>{{ tick() }}14 days free</span><span>{{ tick() }}No credit card</span><span>{{ tick() }}Cancel any time</span></p>
+        </div>
+    </div>
+    <div class="v7-stage fm-stage qb-stage">
+        <div class="v7-phone" role="img" aria-label="Manager Cloud on a phone, showing five businesses on one subscription">
+            <div class="ph" aria-hidden="true"><div class="ph-screen">
+                <div class="ph-status"><span>9:41</span><span class="ph-notch"></span><span>100%</span></div>
+                <div class="ph-top"><div class="ph-top-row"><span class="ph-title">Businesses</span><span class="ph-sub">5</span></div><div class="ph-faces"><span>59 USD a month for all of them</span></div></div>
+                <div class="ph-list">
+                    {%- for b in businesses.slice(0, 4) %}
+                    <div class="ph-item"><b>{{ b }}</b></div>
+                    {%- endfor %}
+                </div>
+                <div class="ph-fab">Add Business</div>
+            </div></div>
+        </div>
+        <div class="qb-stack">
+            <div class="qb-back qb-back-2" aria-hidden="true"><span>Third Company</span></div>
+            <div class="qb-back" aria-hidden="true"><span>Second Company</span></div>
+            <div class="lx-win" role="img" aria-label="Manager Cloud showing the sales invoices of Demo Company, with two more businesses open behind it">
+                <div class="win-bar" aria-hidden="true"><div class="win-dots"><span></span><span></span><span></span></div><div class="win-url">yourcompany.manager.cloud</div></div>
+                <div class="lx-app" aria-hidden="true">
+                    <div class="app-tabs">
+                        <div class="app-tab">Summary</div>
+                        <div class="app-tab">Bank and Cash Accounts <span class="app-count">5</span></div>
+                        <div class="app-tab">Receipts <span class="app-count">458</span></div>
+                        <div class="app-tab">Payments <span class="app-count">954</span></div>
+                        <div class="app-tab">Customers <span class="app-count">188</span></div>
+                        <div class="app-tab on">Sales Invoices <span class="app-count">505</span></div>
+                        <div class="app-tab">Suppliers <span class="app-count">18</span></div>
+                        <div class="app-tab">Purchase Invoices <span class="app-count">256</span></div>
+                        <div class="app-tab">Inventory Items <span class="app-count">25</span></div>
+                        <div class="app-tab">Payslips <span class="app-count">89</span></div>
+                        <div class="app-tab">Reports</div>
+                    </div>
+                    <div class="app-main">
+                        <div class="lx-toolbar"><div class="app-title" style="margin: 0">Demo Company · Sales Invoices</div><div class="row g8"><span class="lx-newbtn">New Sales Invoice</span></div></div>
+                        <table class="app-table">
+                            <thead><tr><th class="lx-hide-s">Issue date</th><th>Customer</th><th class="lx-hide-s">Description</th><th class="r">Total</th><th>Status</th></tr></thead>
+                            <tbody>
+                                <tr><td class="lx-hide-s">24/11/2026</td><td>Customer D</td><td class="lx-hide-s">Consulting, November</td><td class="r">3,200.00</td><td><span class="pill-due">Due in 30 days</span></td></tr>
+                                <tr><td class="lx-hide-s">18/11/2026</td><td>Customer A</td><td class="lx-hide-s">Website maintenance</td><td class="r">1,250.00</td><td><span class="pill-paid">Paid</span></td></tr>
+                                <tr><td class="lx-hide-s">12/11/2026</td><td>Customer B</td><td class="lx-hide-s">Hosting, annual</td><td class="r">640.00</td><td><span class="pill-paid">Paid</span></td></tr>
+                                <tr><td class="lx-hide-s">05/11/2026</td><td>Customer C</td><td class="lx-hide-s">Training day</td><td class="r">2,980.00</td><td><span class="pill-paid">Paid</span></td></tr>
+                                <tr><td class="lx-hide-s">29/10/2026</td><td>Customer A</td><td class="lx-hide-s">Website maintenance</td><td class="r">415.50</td><td><span class="pill-paid">Paid</span></td></tr>
+                                <tr><td class="lx-hide-s">21/10/2026</td><td>Customer E</td><td class="lx-hide-s">Design work</td><td class="r">1,875.00</td><td><span class="pill-due">Overdue 4 days</span></td></tr>
+                                <tr><td class="lx-hide-s">14/10/2026</td><td>Customer B</td><td class="lx-hide-s">Hosting, setup</td><td class="r">220.00</td><td><span class="pill-paid">Paid</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="v7-float qb-bill">
+            <p class="qb-bill-h">Your bill for a month<small>{{ people }}, {{ alt.calc.biz }} businesses, US list prices</small></p>
+            <div class="qb-bar"><span>{{ alt.name }}<small>{{ alt.calc.line }}</small></span><b>{{ alt.calc.total }} USD</b><i aria-hidden="true"></i></div>
+            <div class="qb-bar mc"><span>Manager Cloud<small>One flat price</small></span><b>59 USD</b><i aria-hidden="true" style="width: {{ (5900 / alt.calc.total) | round(2) }}%"></i></div>
+            <p class="qb-less">{{ alt.calc.total - 59 }} USD less a month</p>
+        </div>
+        <div class="v7-float qb-access" aria-hidden="true">
+            <div class="v7-face"><span class="v7-av" style="background:#0A6B4A">BK</span><span><strong>Bookkeeper</strong><small>Sees only what you allow</small></span></div>
+            <div class="v7-perm"><span>Demo Company</span><span class="v7-tag ok">Has access</span></div>
+            <div class="v7-perm"><span>Second Company</span><span class="v7-tag ok">Has access</span></div>
+            <div class="v7-perm"><span>Third Company</span><span class="v7-tag no">No access</span></div>
+        </div>
+    </div>
+    <dl class="v7-facts">
+        <div class="v7-fact"><dt>Users</dt><dd>Unlimited</dd></div>
+        <div class="v7-fact"><dt>Businesses</dt><dd>Unlimited</dd></div>
+        <div class="v7-fact"><dt>A month, for everyone</dt><dd>59 USD</dd></div>
+        <div class="v7-fact"><dt>Free trial, no card</dt><dd>14 days</dd></div>
+    </dl>
+</div>
+</section>
+
+<!-- Price calculator -->
+<section id="pricing" aria-labelledby="pricing-title">
+<div class="wrap">
+    <div class="v7-dark">
+        <div class="v7-price">
+            <div>
+                <span class="v7-eyebrow">Price calculator</span>
+                <h2 id="pricing-title">What would <em>you pay?</em></h2>
+                <p>{{ alt.calc.intro }} Manager Cloud stays at 59 USD a month. Choose a plan and move the sliders.</p>
+                <div class="stack g24" style="margin-top: 36px">
+                    <fieldset class="qb-pick">
+                        <legend class="mc-sr-only">{{ alt.name }} plan</legend>
+                        {%- for p in alt.calc.data.plans %}
+                        <label><input type="radio" name="qb-pick" value="{{ loop.index0 }}" autocomplete="off"{% if loop.index0 == alt.calc.plan %} checked{% endif %}><span><b>{{ p.name }}</b> <small>{{ p.price }} USD</small></span></label>
+                        {%- endfor %}
+                    </fieldset>
+                    <div class="range">
+                        <div class="range-top"><label for="qb-users">People who need access</label><span aria-hidden="true" id="qb-users-out">{{ alt.calc.users }}</span></div>
+                        <input id="qb-users" type="range" min="1" max="30" value="{{ alt.calc.users }}" aria-valuetext="{{ people }}">
+                    </div>
+                    <div class="range">
+                        <div class="range-top"><label for="qb-biz">Businesses you keep books for</label><span aria-hidden="true" id="qb-biz-out">{{ alt.calc.biz }}</span></div>
+                        <input id="qb-biz" type="range" min="1" max="10" value="{{ alt.calc.biz }}" aria-valuetext="{{ alt.calc.biz }} businesses">
+                    </div>
+                </div>
+                <p class="qb-note">{{ alt.calc.note }}</p>
+            </div>
+            <div class="v7-pcard">
+                <div aria-live="polite" class="stack g16">
+                    <table class="fm-grow qb-calc">
+                        <caption class="mc-sr-only">Monthly price for the people and businesses you chose</caption>
+                        <thead><tr><th scope="col">Software</th><th scope="col">A month</th></tr></thead>
+                        <tbody>
+                            <tr><td>{{ alt.name }}<small id="qb-plan">{{ alt.calc.line }}</small></td><td id="qb-price">{{ alt.calc.total }} USD</td></tr>
+                            <tr><td>Manager Cloud<small>Unlimited users and businesses</small></td><td><b>59 USD</b></td></tr>
+                        </tbody>
+                    </table>
+                    <p class="v7-same"><span class="v7-same-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span><span><span id="qb-verdict">{{ alt.calc.total - 59 }} USD less a month with Manager Cloud, or {{ ((alt.calc.total - 59) * 12) | string | replace(r/(\d)(\d{3})$/, "$1,$2") }} USD a year.{% if alt.calc.data.several %} {{ alt.calc.data.several }}{% endif %}</span> <a id="qb-free" class="mc-link" href="https://www.manager.io/download" hidden>Get the free desktop edition</a></span></p>
+                </div>
+                <ul class="v7-incl">
+                    <li>{{ tick() }}Unlimited users and unlimited businesses</li>
+                    <li>{{ tick() }}Every feature of Manager.io</li>
+                    <li>{{ tick() }}Pay yearly and you pay for ten months</li>
+                </ul>
+                <a class="mc-btn mc-btn-primary mc-btn-lg" href="{{ trial }}?from=cloud-{{ alt.slug }}-pricing">Start free trial{{ arrow() }}</a>
+                <p class="t-small">14 days free. No credit card required. Cancel any time.</p>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- Side by side -->
+<section id="compare" class="v7-sec" aria-labelledby="compare-title">
+<div class="wrap">
+    <div class="v7-head">
+        <div><span class="v7-eyebrow">Side by side</span>
+            <h2 id="compare-title">Manager Cloud and {{ alt.name }}, <em>line by line.</em></h2></div>
+        <p>Prices, users, businesses and what each plan includes, from both companies' own websites.</p>
+    </div>
+    <div class="qb-vs">
+    <table class="qb-cmp" role="table">
+        <caption class="mc-sr-only">Manager Cloud compared with {{ alt.name }}</caption>
+        <thead role="rowgroup"><tr role="row">
+            <td class="qb-corner" role="cell"></td>
+            <th scope="col" role="columnheader" class="qb-mc"><span class="qb-name"><span class="qb-mark" aria-hidden="true">M</span>Manager Cloud</span><span class="qb-amt"><b>59 USD</b> <span>a month</span></span><small>One flat price. Pay yearly and you pay for ten months.</small></th>
+            <th scope="col" role="columnheader" class="qb-qb"><span class="qb-name">{{ alt.name }}</span><span class="qb-amt"><b>{{ alt.range }}</b> <span>a month</span></span><small>{{ alt.rangeNote }}</small></th>
+        </tr></thead>
+        <tbody role="rowgroup">
+            {%- for r in alt.rows %}
+            <tr role="row">
+                <th scope="row" role="rowheader"><span class="qb-k"><span class="qb-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">{{ icons[r.ic] | safe }}</svg></span>{{ r.k }}</span></th>
+                <td role="cell" class="qb-mc"><span class="qb-yes">{{ ok() }}<span><strong>{{ r.mc }}</strong>{% if r.mcn %}<small>{{ r.mcn }}</small>{% endif %}</span></span></td>
+                <td role="cell" class="qb-qb"><strong>{{ r.alt }}</strong>{% if r.altn %}<small>{{ r.altn }}</small>{% endif %}{% if r.tags %}<span class="qb-tags">{% for t in r.tags %}<span>{{ t }}</span>{% endfor %}</span>{% endif %}</td>
+            </tr>
+            {%- endfor %}
+        </tbody>
+    </table>
+    </div>
+    <p class="qb-src">{{ alt.source | safe }} Checked 16 December 2026. US list prices before offers and taxes. Prices vary by country and can change.</p>
+</div>
+</section>
+
+<!-- Why teams switch, with how the bill grows -->
+<section class="v7-sec" aria-labelledby="why-title">
+<div class="wrap fm-rv">
+    <div class="fm-rv-tx"><span class="v7-eyebrow">Why teams switch</span>
+        <h2 id="why-title">{{ alt.why }} <em>the same bill.</em></h2>
+        <ul class="fm-why">
+            {%- if not alt.sameUsers %}
+            <li>{{ ok() }}<span><strong>No user tiers to outgrow.</strong> Every login is included, your accountant's too.</span></li>
+            {%- endif %}
+            <li>{{ ok() }}<span><strong>Every business on one subscription.</strong> Add as many as you keep books for.</span></li>
+            <li>{{ ok() }}<span><strong>Every feature in one plan.</strong> Inventory, payslips and multi-currency included.</span></li>
+            <li>{{ ok() }}<span><strong>Your books can come home.</strong> A backup opens in the free desktop edition.</span></li>
+        </ul>
+    </div>
+    <div class="v7-slider">
+        <div class="v7-slide">
+            <div class="v7-slide-top"><span class="v7-eyebrow">How the bill grows</span></div>
+            <table class="fm-grow">
+                <caption class="mc-sr-only">Monthly price as you add businesses</caption>
+                <thead><tr><th scope="col">Businesses</th><th scope="col">{{ alt.grow.plan }}</th><th scope="col">Manager Cloud</th></tr></thead>
+                <tbody>
+                    {%- for n in alt.grow.steps %}
+                    <tr><td>{{ n }}</td><td>{{ n * alt.grow.each }} USD</td><td><b>59 USD</b></td></tr>
+                    {%- endfor %}
+                </tbody>
+            </table>
+            <p class="t-small">{{ alt.grow.note }}</p>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="v7-sec" aria-labelledby="faq-title">
+<div class="wrap faq-wrap">
+    <div class="v7-faq-aside"><span class="v7-eyebrow">FAQ</span><h2 id="faq-title">Switching from <em>{{ alt.name }}</em></h2>
+        <div class="v7-help">
+            <p class="v7-help-h">Still deciding? Ask a person or read the guides.</p>
+            <a class="v7-help-row" href="https://www.manager.io/guides"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"></path><path d="M4 21V5"></path></svg></span><span><strong>Guides</strong>Step by step, for every screen</span>{{ go() }}</a>
+            <a class="v7-help-row" href="https://forum.manager.io"><span class="ic g"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></span><span><strong>Forum</strong>Ask other Manager users</span>{{ go() }}</a>
+            <a class="v7-help-row" href="mailto:support@manager.cloud"><span class="ic v"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></span><span><strong>Email</strong>support@manager.cloud</span>{{ go() }}</a>
+        </div>
+    </div>
+    <div class="faq-list">
+        {%- for f in faqs %}
+        <details class="mc-faq"{% if loop.first %} open{% endif %}><summary>{{ f.q }}</summary><div class="mc-faq-body">{{ f.a | safe }}</div></details>
+        {%- endfor %}
+    </div>
+</div>
+</section>
+
+<!-- Final call to action -->
+<section aria-labelledby="cta-title">
+<div class="wrap">
+    <div class="v7-final">
+        <div class="mark" aria-hidden="true">M</div>
+        <h2 id="cta-title">Your whole team, <em>one flat price.</em></h2>
+        <p>Unlimited users and unlimited businesses for 59 USD a month. Try it free for 14 days, no credit card needed.</p>
+        <div class="v7-ctas"><a class="mc-btn mc-btn-primary mc-btn-lg" href="{{ trial }}?from=cloud-{{ alt.slug }}-footer-cta">Start free trial{{ arrow() }}</a><a class="mc-btn mc-btn-secondary mc-btn-lg" href="/">See Manager Cloud</a></div>
+    </div>
+    <p class="qb-tm">{{ alt.trademark }}</p>
+</div>
+</section>
+
+<script type="application/json" id="qb-data">{{ alt.calc.data | dump | safe }}</script>
+<script src="/js/compare.js" defer></script>
+
+{#- Structured data: the FAQ above. #}
+{%- set faqLd = [] %}
+{%- for f in faqs %}{% set faqLd = (faqLd.push({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a | striptags } }), faqLd) %}{% endfor %}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqLd } | dump | safe }}</script>

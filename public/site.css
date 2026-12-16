@@ -1149,6 +1149,18 @@ body > .pg { min-height: 100vh; display: flex; flex-direction: column; }
 
 /* QuickBooks Online comparison page (/alternatives/quickbooks-online/). <main> has the classes "fm-page qb-page". */
 .qb-note { margin: 20px 0 0; font-size: 13px !important; color: #B4BCCB; }
+/* Plan buttons in the calculator. They wrap when the row is too narrow for all plans. */
+.qb-pick { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; margin: 0; padding: 5px; border: 1px solid rgba(255,255,255,.14); border-radius: 20px; background: rgba(255,255,255,.07); }
+.qb-pick label { position: relative; flex: 1 1 88px; cursor: pointer; }
+.qb-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.qb-pick label > span { display: block; padding: 10px 4px; border-radius: 15px; text-align: center; color: #E8EBF2; transition: background-color .15s ease, color .15s ease; }
+.qb-pick b { display: block; font-size: 14px; font-weight: 700; letter-spacing: -0.01em; }
+.qb-pick small { display: block; margin-top: 2px; font-size: 12px; font-weight: 500; color: #B4BCCB; }
+.qb-pick label:hover > span { background: rgba(255,255,255,.08); }
+.qb-pick input:checked + span { background: #FFFFFF; color: var(--ink); }
+.qb-pick input:checked + span small { color: var(--ink-3); }
+.qb-pick input:focus-visible + span { outline: 3px solid #A9B8FF; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .qb-pick label > span { transition: none; } }
 .qb-calc td:last-child { text-align: right; font-weight: 700; font-size: 18px; }
 .qb-calc td small { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; color: var(--ink-3); white-space: normal; }
 /* Hero picture: the app in front, two more businesses behind it, and the two bills side by side. Nothing loops, so no pause button. */

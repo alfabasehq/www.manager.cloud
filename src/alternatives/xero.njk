@@ -1,0 +1,69 @@
+---
+layout: layout.njk
+permalink: /alternatives/xero/
+title: Manager Cloud vs Xero
+metaTitle: Xero Alternative | Manager Cloud vs Xero
+description: "Compare Manager Cloud with Xero. Manager Cloud is 59 USD a month for unlimited users and unlimited businesses. Xero has unlimited users too, but each organization needs its own pricing plan."
+mainClass: fm-page qb-page
+# Xero US facts checked 16 Dec 2026 on xero.com/us: pricing-plans, about/common-questions, support and small-businesses/xero-for-small-business.
+# Xero says it discounts more than one organization but gives no amount. Keep that stated wherever several organizations are priced.
+# Check them again before each release.
+alt:
+  slug: xero
+  name: Xero
+  # Xero plans include unlimited users. This leaves the user limits line out of the reasons.
+  sameUsers: true
+  h1: "A Xero alternative"
+  h1em: "with one price for every business."
+  lead: "Xero needs a pricing plan for each organization you add."
+  range: "27 to 97 USD"
+  rangeNote: "27, 59 or 97 USD by plan, for each organization. Xero discounts more than one organization."
+  why: "More businesses,"
+  # How the bill grows: businesses in each row, and the price of one.
+  grow:
+    plan: "Xero Growing"
+    each: 59
+    steps: [1,2,3,5]
+    note: "List prices, before Xero's discount for more than one organization."
+  # plan, users and biz are where the calculator starts. line and total are its result there.
+  calc:
+    plan: 1
+    users: 4
+    biz: 3
+    line: "Growing plan × 3 organizations"
+    total: 177
+    intro: "In Xero, each organization needs its own plan."
+    note: "Xero US list prices a month, before offers: Early 27 USD (20 invoices and 5 bills), Growing 59 USD, Established 97 USD. Xero gives a discount for more than one organization. It doesn't publish the amount on its pricing page, so it isn't in these figures."
+    data:
+      name: Xero
+      unit: ["organization","organizations"]
+      plans:
+        - { name: Early, price: 27 }
+        - { name: Growing, price: 59 }
+        - { name: Established, price: 97 }
+      several: "Before Xero's discount for more than one organization."
+  # mc and alt are the short answers, mcn and altn the notes under them. tags lists Xero plans.
+  rows:
+    - { k: "Businesses", ic: businesses, mc: "Unlimited", mcn: "All on one subscription", alt: "One plan for each organization" }
+    - { k: "Features", ic: plans, mc: "Every feature in one plan", alt: "Depends on the plan", altn: "Early is limited to 20 invoices and 5 bills" }
+    - { k: "Multi-currency", ic: currency, mc: "Included", alt: "On one plan", tags: ["Established"] }
+    - { k: "Projects", ic: projects, mc: "Included", alt: "On one plan", tags: ["Established"] }
+    - { k: "Expense claims", ic: expenses, mc: "Included", alt: "On one plan", tags: ["Established"] }
+  source: "Xero facts from its US <a class=\"mc-link\" href=\"https://www.xero.com/us/pricing-plans/\">pricing plans</a> and <a class=\"mc-link\" href=\"https://www.xero.com/us/about/common-questions/\">common questions</a> pages."
+  trademark: "Xero is a trademark of Xero Limited. Manager is not affiliated with Xero."
+# Shown on the page and written out as FAQ structured data.
+faqs:
+  - q: "Is Manager Cloud cheaper than Xero?"
+    a: "From two businesses on Xero Growing or three on Early, yes, at list prices. Two organizations on Growing are 118 USD a month and three on Early are 81 USD. Manager Cloud is 59 USD a month for all of them. Xero gives a discount for more than one organization, which isn't in these figures."
+  - q: "What if I work alone?"
+    a: "Use the <a class='mc-link' href='https://www.manager.io/download'>Manager desktop edition</a>. It's free, has every feature and works without an internet connection. When more people need access, move to Manager Cloud: back up each business on desktop and import it into Cloud."
+  - q: "Do I pay more for more businesses?"
+    a: "No. 59 USD a month per cloud server covers unlimited users and unlimited businesses. In Xero, you choose a pricing plan for each organization."
+  - q: "Can my accountant or bookkeeper log in?"
+    a: "Yes. Add them as a restricted user and choose which businesses they see. There is no user limit."
+  - q: "Is there a free trial, and what happens when it ends?"
+    a: "Yes, and no credit card is needed. You get 14 days, and nothing is charged when the trial ends. If you haven’t subscribed by then, the cloud server stops and its data may be deleted."
+  - q: "What if I want to leave later?"
+    a: "Download a backup of any business at any time, with attachments, emails and the full history. It opens in the free Manager desktop edition. If you stop using Cloud, download your data before you cancel."
+---
+{% include "alternative.njk" %}

@@ -1,0 +1,67 @@
+---
+layout: layout.njk
+permalink: /alternatives/zoho-books/
+title: Manager Cloud vs Zoho Books
+metaTitle: Zoho Books Alternative | Manager Cloud vs Zoho Books
+description: "Compare Manager Cloud with Zoho Books. Manager Cloud is 59 USD a month for unlimited users and unlimited businesses. Zoho Books is priced per organization, with a set number of users on each plan."
+mainClass: fm-page qb-page
+# Zoho Books US facts checked 16 Dec 2026 on zoho.com/us/books/pricing and the help article "How do I upgrade my Zoho Books organization?".
+# Check them again before each release.
+alt:
+  slug: zoho-books
+  name: Zoho Books
+  h1: "A Zoho Books alternative"
+  h1em: "with one flat price."
+  lead: "Zoho Books charges for each organization, and for users above each plan's limit."
+  range: "20 to 275 USD"
+  rangeNote: "20, 50, 70, 150 or 275 USD by plan, for each organization. Less if you pay yearly. There is also a Free plan for 1 user and 1 accountant."
+  why: "More people,"
+  # How the bill grows: businesses in each row, and the price of one.
+  grow:
+    plan: "Zoho Books Professional"
+    each: 50
+    steps: [1,2,3,5]
+    note: "Monthly list prices, with up to 5 users in each organization."
+  # plan, users and biz are where the calculator starts. line and total are its result there.
+  calc:
+    plan: 1
+    users: 4
+    biz: 2
+    line: "Professional plan × 2 organizations"
+    total: 100
+    intro: "Zoho Books prices each organization, then each user above the plan's limit."
+    note: "Zoho Books US list prices a month, billed monthly: Standard 20 USD (3 users), Professional 50 USD (5), Premium 70 USD (10), Elite 150 USD (10), Ultimate 275 USD (15). Each extra user is 3 USD. Paying yearly costs less. Inventory and multi-currency start on Professional."
+    data:
+      name: Zoho Books
+      unit: ["organization","organizations"]
+      plans:
+        - { name: Standard, price: 20, users: 3, extra: 3 }
+        - { name: Professional, price: 50, users: 5, extra: 3 }
+        - { name: Premium, price: 70, users: 10, extra: 3 }
+        - { name: Elite, price: 150, users: 10, extra: 3 }
+        - { name: Ultimate, price: 275, users: 15, extra: 3 }
+  # mc and alt are the short answers, mcn and altn the notes under them. tags lists Zoho Books plans.
+  rows:
+    - { k: "Users", ic: users, mc: "Unlimited", mcn: "Same price for every login", alt: "Limited by plan", altn: "3 USD a month for each extra user", tags: ["Standard: 3","Professional: 5","Premium: 10","Elite: 10","Ultimate: 15"] }
+    - { k: "Businesses", ic: businesses, mc: "Unlimited", mcn: "All on one subscription", alt: "One per subscription", altn: "Each organization is upgraded and paid for separately" }
+    - { k: "Who sees what", ic: access, mc: "Included", mcn: "Restricted users for each business", alt: "Custom roles cost more", altn: "From the Professional plan" }
+    - { k: "Inventory", ic: inventory, mc: "Included", alt: "From the Professional plan" }
+    - { k: "Multi-currency", ic: currency, mc: "Included", alt: "From the Professional plan" }
+  source: "Zoho Books facts from <a class=\"mc-link\" href=\"https://www.zoho.com/us/books/pricing/\">zoho.com/us/books/pricing</a> and Zoho's help article <a class=\"mc-link\" href=\"https://www.zoho.com/us/books/kb/subscription/upgrade-account.html\">How do I upgrade my Zoho Books organization?</a>"
+  trademark: "Zoho and Zoho Books are trademarks of Zoho Corporation. Manager is not affiliated with Zoho."
+# Shown on the page and written out as FAQ structured data.
+faqs:
+  - q: "Is Manager Cloud cheaper than Zoho Books?"
+    a: "From two organizations on Zoho Books Professional or three on Standard, yes. Two on Professional are 100 USD a month and three on Standard are 60 USD. Manager Cloud is 59 USD a month for all of them, with unlimited users."
+  - q: "What if I work alone?"
+    a: "Use the <a class='mc-link' href='https://www.manager.io/download'>Manager desktop edition</a>. It's free, has every feature and works without an internet connection. When more people need access, move to Manager Cloud: back up each business on desktop and import it into Cloud."
+  - q: "Do I pay more for more businesses?"
+    a: "No. 59 USD a month per cloud server covers unlimited users and unlimited businesses. In Zoho Books, each organization has to be upgraded to a paid plan separately."
+  - q: "Can my accountant or bookkeeper log in?"
+    a: "Yes. Add them as a restricted user and choose which businesses they see. There is no user limit."
+  - q: "Is there a free trial, and what happens when it ends?"
+    a: "Yes, and no credit card is needed. You get 14 days, and nothing is charged when the trial ends. If you haven’t subscribed by then, the cloud server stops and its data may be deleted."
+  - q: "What if I want to leave later?"
+    a: "Download a backup of any business at any time, with attachments, emails and the full history. It opens in the free Manager desktop edition. If you stop using Cloud, download your data before you cancel."
+---
+{% include "alternative.njk" %}
