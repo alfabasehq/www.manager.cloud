@@ -1098,3 +1098,92 @@ body > .pg { min-height: 100vh; display: flex; flex-direction: column; }
 .fm-grow th, .fm-grow td { padding: 10px; font-size: 13px; }
 .fm-grow thead th { white-space: normal; }
 }
+
+/* QuickBooks Online comparison page (/alternatives/quickbooks-online/). <main> has the classes "fm-page qb-page". */
+.qb-note { margin: 20px 0 0; font-size: 13px !important; color: #B4BCCB; }
+.qb-calc td:last-child { text-align: right; font-weight: 700; font-size: 18px; }
+.qb-calc td small { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; color: var(--ink-3); white-space: normal; }
+/* Hero picture: the app in front, two more businesses behind it, and the two bills side by side. Nothing loops, so no pause button. */
+.qb-stage { padding-top: 92px; overflow: hidden; }
+.qb-stack { position: relative; width: 76%; }
+.qb-stage .qb-stack .lx-win { position: relative; width: auto; }
+.qb-stage .app-tab, .qb-stage .app-title, .qb-stage .app-table td { white-space: nowrap; }
+.qb-stage .lx-app { grid-template-columns: 212px minmax(0, 1fr); min-height: 490px; }
+.qb-stage .app-main { padding-right: 58px; }
+.qb-back { position: absolute; inset: -26px 26px auto; height: 60px; border-radius: 14px 14px 0 0; border: 1px solid var(--line-2); background: #F7F9FC; box-shadow: var(--sh-2); font-size: 12px; font-weight: 600; color: var(--ink-3); text-align: center; line-height: 26px; }
+.qb-back-2 { inset: -50px 52px auto; background: #EEF1F7; line-height: 24px; }
+.v7 .qb-stage .v7-float { animation: none; }
+.qb-bill { right: 32px; top: 36px; width: 304px; box-sizing: border-box; padding: 24px; border-radius: 22px; }
+.qb-bill p { margin: 0; }
+.qb-bill-h { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+.qb-bill small, .qb-access small { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--ink-3); }
+.qb-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 12px; align-items: end; margin-top: 20px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.qb-bar b { font-size: 20px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink-2); white-space: nowrap; }
+.qb-bar i { grid-column: 1 / -1; height: 12px; border-radius: 6px; background: #C3CAD8; transform-origin: 0 50%; animation: qb-grow .9s cubic-bezier(.2,.8,.2,1) both; }
+.qb-bar.mc i { width: 21.07%; background: var(--blue); }
+.qb-bar.mc b { font-size: 28px; line-height: 1; color: var(--blue); }
+.qb-bill .qb-less { margin-top: 20px; padding: 10px 14px; border-radius: 12px; background: var(--green-50); color: #0A6B4A; font-size: 15px; font-weight: 700; text-align: center; }
+.qb-access { right: 32px; bottom: 28px; width: 304px; box-sizing: border-box; }
+.qb-access .v7-face { margin-bottom: 8px; }
+@keyframes qb-grow { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .qb-bar i { animation: none; } }
+@container pg (max-width: 1100px) {
+.qb-stack { width: auto; }
+.qb-stage .lx-app { min-height: 680px; }
+.qb-stage .app-main { padding-right: 22px; }
+.qb-bill { top: auto; bottom: 32px; }
+.qb-access { right: auto; left: 32px; width: 276px; }
+}
+@container pg (max-width: 900px) { .qb-stage .lx-app { grid-template-columns: minmax(0, 1fr); } .qb-stage .app-main { margin-left: 16px; } }
+@container pg (max-width: 640px) {
+.qb-stage { padding-top: 40px; }
+.qb-stack, .v7 .qb-stage .qb-access { display: none; }
+.v7 .qb-stage .qb-bill { display: block; position: static; width: auto; margin-top: 24px; padding: 20px; }
+}
+/* Comparison table. The raised Manager Cloud card is drawn by .qb-vs::before behind the middle column (26% + 37%). */
+.qb-vs { position: relative; isolation: isolate; padding: 16px 0; }
+.qb-vs::before { content: ""; position: absolute; z-index: -1; inset: 0 37% 0 26%; border-radius: 28px; background: #FFFFFF; border: 2px solid var(--blue); box-shadow: 0 32px 72px -24px rgba(41,82,255,.38); }
+.qb-cmp { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; text-align: left; font-variant-numeric: tabular-nums; }
+.qb-cmp th, .qb-cmp td { padding: 20px 28px; vertical-align: middle; font-weight: 400; border-top: 1px solid var(--line); }
+.qb-cmp tbody th { width: 26%; padding-left: 0; }
+.qb-cmp thead th, .qb-cmp thead td { border-top: 0; vertical-align: top; padding-top: 16px; padding-bottom: 28px; }
+.qb-cmp .qb-corner { width: 26%; }
+.qb-cmp .qb-mc, .qb-cmp .qb-qb { width: 37%; }
+.qb-name { display: flex; align-items: center; gap: 10px; min-height: 32px; font-size: 16px; font-weight: 700; color: var(--ink); }
+.qb-mark { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: linear-gradient(135deg, #E43A3A, #B5161E); color: #FFFFFF; font-size: 17px; font-weight: 800; }
+.qb-amt { display: block; margin-top: 16px; font-size: 15px; color: var(--ink-3); }
+.qb-amt b { font-size: 28px; line-height: 1.1; font-weight: 800; letter-spacing: -0.04em; color: var(--ink-2); }
+.qb-mc .qb-amt b { font-size: 44px; color: var(--blue); }
+.qb-amt span { white-space: nowrap; }
+.qb-cmp small { display: block; margin-top: 3px; font-size: 14px; line-height: 1.45; color: var(--ink-3); }
+.qb-cmp thead small { margin-top: 8px; }
+.qb-cmp strong { font-size: 16px; line-height: 1.35; font-weight: 600; color: var(--ink-2); }
+.qb-cmp .qb-mc strong { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); }
+.qb-k { display: flex; align-items: center; gap: 14px; font-size: 16px; font-weight: 700; color: var(--ink); }
+.qb-ic { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--blue-50); color: var(--blue-ink); }
+.qb-yes { display: flex; align-items: flex-start; gap: 12px; }
+.qb-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.qb-tags span { padding: 3px 9px; border-radius: 7px; background: #F1F2F4; color: var(--ink-2); font-size: 12px; font-weight: 600; }
+.qb-src { margin: 16px 0 0; font-size: 13px; color: var(--ink-3); }
+.qb-tm { margin: -64px 0 48px; text-align: center; font-size: 13px; color: var(--ink-3); }
+@container pg (max-width: 640px) {
+.qb-vs { padding: 0; overflow: hidden; border: 1px solid var(--line-2); border-radius: 20px; background: #FFFFFF; box-shadow: var(--sh-2); }
+.qb-vs::before { display: none; }
+.qb-cmp .qb-mc { background: var(--blue-50); }
+.qb-cmp, .qb-cmp thead, .qb-cmp tbody { display: block; }
+.qb-cmp tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.qb-cmp .qb-corner { display: none; }
+.qb-cmp th, .qb-cmp td, .qb-cmp tbody th, .qb-cmp .qb-mc, .qb-cmp .qb-qb { width: auto; padding: 14px; border-top: 0; }
+.qb-cmp tbody th { grid-column: 1 / -1; padding: 10px 14px; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line); }
+.qb-k { font-size: 14px; gap: 8px; }
+.qb-ic { width: 28px; height: 28px; border-radius: 8px; }
+.qb-ic svg { width: 16px; height: 16px; }
+.qb-yes .fm-ok { display: none; }
+.qb-name { font-size: 14px; gap: 8px; }
+.qb-mark { width: 24px; height: 24px; border-radius: 7px; font-size: 13px; }
+.qb-amt { margin-top: 10px; font-size: 13px; }
+.qb-amt b, .qb-mc .qb-amt b { display: block; font-size: 24px; }
+.qb-cmp strong, .qb-cmp .qb-mc strong { font-size: 15px; }
+.qb-cmp small { font-size: 13px; }
+.qb-tm { margin: -32px 0 32px; }
+}
